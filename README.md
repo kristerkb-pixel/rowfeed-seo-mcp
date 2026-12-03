@@ -152,6 +152,17 @@ Works in Claude Desktop, Claude Code, Cursor, VS Code and any client that speaks
 - "Which Google keywords bring the most traffic to competitor.com, first page only?"
 - "Compare Google Trends interest in iphone, samsung galaxy and google pixel over the last 12 months."
 
+## Free browser tools (no account)
+
+Small free versions of some of the tools, running in your browser:
+
+- [Website Authority Checker](https://kristerkb-pixel.github.io/rowfeed-seo-mcp/website-authority-checker/): 0-100 authority score and referring domains from the Common Crawl web graph
+- [Domain Age Checker](https://kristerkb-pixel.github.io/rowfeed-seo-mcp/domain-age-checker/): registration date, age, expiry and registrar from RDAP
+- [Subdomain Finder](https://kristerkb-pixel.github.io/rowfeed-seo-mcp/subdomain-finder/): subdomains from certificate transparency logs
+- [DMARC & SPF Checker](https://kristerkb-pixel.github.io/rowfeed-seo-mcp/dmarc-checker/): DMARC policy, SPF and MX with plain-English issues
+- [Bulk Domain Availability Checker](https://kristerkb-pixel.github.io/rowfeed-seo-mcp/domain-availability-checker/): free or taken, straight from the registries
+- [Top 100 most authoritative websites](https://kristerkb-pixel.github.io/rowfeed-seo-mcp/top-websites/)
+
 ## About
 
 Built and maintained by [Rowfeed](https://apify.com/rowfeed). Not affiliated with Google, Semrush or Ahrefs.
