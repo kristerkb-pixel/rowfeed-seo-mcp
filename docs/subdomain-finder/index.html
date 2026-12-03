@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Subdomain Finder (online, from certificate logs)</title>
+<meta name="description" content="Free online subdomain finder: list the subdomains of any domain from public certificate transparency logs, with no sign-up.">
+<link rel="canonical" href="https://kristerkb-pixel.github.io/rowfeed-seo-mcp/subdomain-finder/">
+<style>
+:root{--bg:#fff;--fg:#14202b;--mut:#5b6b78;--line:#dde3e8;--acc:#00416e;--card:#f5f8fa}
+@media (prefers-color-scheme:dark){:root{--bg:#0f161c;--fg:#e6edf2;--mut:#9aabb8;--line:#26333d;--acc:#6fb3e6;--card:#16212a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:32px 16px 64px}h1{font-size:1.9rem;line-height:1.2;margin:0 0 8px}
+p.lead{color:var(--mut);margin:0 0 24px}textarea{width:100%;min-height:120px;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);font:inherit}
+button{margin-top:12px;padding:10px 20px;border:0;border-radius:8px;background:var(--acc);color:#fff;font:600 1rem system-ui;cursor:pointer}button:disabled{opacity:.6}
+table{width:100%;border-collapse:collapse;margin-top:24px;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}th{color:var(--mut);font-weight:600;font-size:.85rem}
+.score{font-weight:700}.box{margin-top:32px;padding:16px;border-radius:8px;background:var(--card);border:1px solid var(--line)}a{color:var(--acc)}h2{font-size:1.2rem;margin-top:36px}
+#msg{color:var(--mut);margin-top:12px;min-height:1.5em}
+.ok{color:#1a7f37}.bad{color:#c62828}.warn{color:#b26a00}ul.subs{columns:2;padding-left:18px;font-size:.92rem}@media(max-width:560px){ul.subs{columns:1}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Free Subdomain Finder", "url": "https://kristerkb-pixel.github.io/rowfeed-seo-mcp/subdomain-finder/", "description": "Free online subdomain finder: list the subdomains of any domain from public certificate transparency logs, with no sign-up.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why do I see fewer subdomains than expected?", "acceptedAnswer": {"@type": "Answer", "text": "Wildcard certificates (*.example.com) hide the names behind them, and internal hosts often never get a public certificate. Other sources such as passive DNS fill part of that gap."}}, {"@type": "Question", "name": "Is this legal to use?", "acceptedAnswer": {"@type": "Answer", "text": "Certificate transparency logs are public by design, so that anyone can audit which certificates exist for a domain."}}, {"@type": "Question", "name": "Why did it time out?", "acceptedAnswer": {"@type": "Answer", "text": "crt.sh is a free community service and is sometimes slow for very large domains. Try again in a minute."}}]}</script>
+</head>
+<body>
+<main>
+<h1>Free Subdomain Finder</h1>
+<p class="lead">Find the subdomains of a domain from public certificate transparency logs (crt.sh). One domain at a time, no sign-up.</p>
+<label for="q"><strong>Domain</strong></label>
+<input id="q" spellcheck="false" value="apify.com" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);font:inherit">
+<button id="go">Find subdomains</button>
+<div id="msg" role="status" aria-live="polite"></div>
+<div id="out" hidden><p id="cnt"></p><ul class="subs" id="list"></ul></div>
+<div class="box"><strong>Want a fuller list?</strong> Certificate logs miss subdomains that never had their own certificate. The <a href="https://apify.com/rowfeed/subdomain-finder">Subdomain Finder on Apify</a> merges certificate logs, passive DNS and the Internet Archive, checks which subdomains are live and gives their IP addresses. Bulk domains, export to Excel, CSV or JSON. 0.50 USD per 1,000 subdomains, and domains with none found are free.</div>
+<h2>Why do I see fewer subdomains than expected?</h2>
+<p>Wildcard certificates (*.example.com) hide the names behind them, and internal hosts often never get a public certificate. Other sources such as passive DNS fill part of that gap.</p>
+<h2>Is this legal to use?</h2>
+<p>Certificate transparency logs are public by design, so that anyone can audit which certificates exist for a domain.</p>
+<h2>Why did it time out?</h2>
+<p>crt.sh is a free community service and is sometimes slow for very large domains. Try again in a minute.</p>
+<nav style="margin-top:40px;font-size:.9rem">More free tools: <a href="https://kristerkb-pixel.github.io/rowfeed-seo-mcp/website-authority-checker/">Free Website Authority Checker</a> · <a href="https://kristerkb-pixel.github.io/rowfeed-seo-mcp/domain-rating-checker/">Free Domain Rating Checker Alternative</a> · <a href="https://kristerkb-pixel.github.io/rowfeed-seo-mcp/bulk-da-checker/">Free Bulk DA Checker</a> · <a href="https://kristerkb-pixel.github.io/rowfeed-seo-mcp/top-websites/">Top 100 Most Authoritative Websites</a> · <a href="https://kristerkb-pixel.github.io/rowfeed-seo-mcp/domain-age-checker/">Free Domain Age Checker</a> · <a href="https://kristerkb-pixel.github.io/rowfeed-seo-mcp/subdomain-finder/">Free Subdomain Finder</a> · <a href="https://kristerkb-pixel.github.io/rowfeed-seo-mcp/dmarc-checker/">Free DMARC & SPF Checker</a></nav>
+</main>
+<script>
+const host=t=>{t=t.trim().toLowerCase();if(!t||/\s/.test(t))return null;if(t.includes('@')&&!t.includes('/'))t=t.split('@').pop();
+  try{const h=new URL(/^[a-z][a-z0-9+.-]*:\/\//.test(t)?t:'http://'+t).hostname.replace(/^www\./,'').replace(/\.$/,'');return /^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(h)?h:null}catch{return null}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $=id=>document.getElementById(id);
+$('go').onclick=async()=>{const btn=$('go'),msg=$('msg');const h=host($('q').value.split(/\s+/)[0]||'');
+  if(!h){msg.textContent='Enter a domain, for example example.com.';return}
+  btn.disabled=true;msg.textContent='Searching certificate logs (can take up to 30 seconds)...';$('out').hidden=true;
+  try{const r=await fetch('https://crt.sh/?q='+encodeURIComponent('%.'+h)+'&output=json');if(!r.ok)throw new Error(r.status);const j=await r.json();
+    const s=new Set();for(const c of j)for(const n of String(c.name_value).toLowerCase().split('\n')){const v=n.replace(/^\*\./,'').trim();if(v===h||v.endsWith('.'+h))s.add(v)}
+    const a=[...s].sort();$('cnt').textContent=a.length+' unique names found for '+h+'.';
+    $('list').innerHTML=a.slice(0,500).map(x=>'<li>'+esc(x)+'</li>').join('');$('out').hidden=false;
+    msg.textContent=a.length>500?'Showing the first 500. Use the Apify app for the full list.':''}
+  catch(e){msg.textContent='crt.sh did not answer in time. Please try again in a minute.'}
+  btn.disabled=false};
+</script>
+</body>
+</html>

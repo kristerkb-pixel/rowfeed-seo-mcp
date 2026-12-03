@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free DMARC & SPF Checker (bulk, up to 5 domains)</title>
+<meta name="description" content="Free DMARC and SPF checker: see the DMARC policy, SPF record and MX records of up to 5 domains at once, with plain-English issues.">
+<link rel="canonical" href="https://kristerkb-pixel.github.io/rowfeed-seo-mcp/dmarc-checker/">
+<style>
+:root{--bg:#fff;--fg:#14202b;--mut:#5b6b78;--line:#dde3e8;--acc:#00416e;--card:#f5f8fa}
+@media (prefers-color-scheme:dark){:root{--bg:#0f161c;--fg:#e6edf2;--mut:#9aabb8;--line:#26333d;--acc:#6fb3e6;--card:#16212a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:32px 16px 64px}h1{font-size:1.9rem;line-height:1.2;margin:0 0 8px}
+p.lead{color:var(--mut);margin:0 0 24px}textarea{width:100%;min-height:120px;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);font:inherit}
+button{margin-top:12px;padding:10px 20px;border:0;border-radius:8px;background:var(--acc);color:#fff;font:600 1rem system-ui;cursor:pointer}button:disabled{opacity:.6}
+table{width:100%;border-collapse:collapse;margin-top:24px;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}th{color:var(--mut);font-weight:600;font-size:.85rem}
+.score{font-weight:700}.box{margin-top:32px;padding:16px;border-radius:8px;background:var(--card);border:1px solid var(--line)}a{color:var(--acc)}h2{font-size:1.2rem;margin-top:36px}
+#msg{color:var(--mut);margin-top:12px;min-height:1.5em}
+.ok{color:#1a7f37}.bad{color:#c62828}.warn{color:#b26a00}ul.subs{columns:2;padding-left:18px;font-size:.92rem}@media(max-width:560px){ul.subs{columns:1}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Free DMARC & SPF Checker", "url": "https://kristerkb-pixel.github.io/rowfeed-seo-mcp/dmarc-checker/", "description": "Free DMARC and SPF checker: see the DMARC policy, SPF record and MX records of up to 5 domains at once, with plain-English issues.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What DMARC policy should I use?", "acceptedAnswer": {"@type": "Answer", "text": "Start with p=none and a rua address to collect reports, then move to quarantine and finally reject once all your real senders pass. Gmail and Yahoo require at least p=none for bulk senders since 2024."}}, {"@type": "Question", "name": "What does ~all and -all mean in SPF?", "acceptedAnswer": {"@type": "Answer", "text": "-all tells receivers to reject mail from servers not in the list. ~all marks it as suspicious. +all allows anyone and should never be used."}}, {"@type": "Question", "name": "Why does a subdomain show the parent policy?", "acceptedAnswer": {"@type": "Answer", "text": "DMARC is inherited: if a subdomain has no record of its own, receivers use the policy of the main domain. This simple page checks the exact name you enter; the Apify app also follows inheritance."}}]}</script>
+</head>
+<body>
+<main>
+<h1>Free DMARC & SPF Checker</h1>
+<p class="lead">Check the DMARC policy, SPF record and mail servers of up to 5 domains at once, with plain-English notes on what is missing. Live DNS answers through Google Public DNS.</p>
+<label for="q"><strong>Domains or email addresses</strong></label>
+<textarea id="q" spellcheck="false">apify.com
+github.com
+name@example.com</textarea>
+<button id="go">Check email security</button>
+<div id="msg" role="status" aria-live="polite"></div>
+<table id="out" hidden><thead><tr><th>Domain</th><th>DMARC</th><th>SPF</th><th>MX</th><th>Notes</th></tr></thead><tbody></tbody></table>
+<div class="box"><strong>Need a full audit or a long list?</strong> The <a href="https://apify.com/rowfeed/dmarc-checker">DMARC Checker on Apify</a> also counts every nested SPF lookup (the 10-lookup limit), finds DKIM selectors, checks BIMI, MTA-STS and TLS-RPT, names the mail provider and grades each domain A to F. Whole lists in one run, export to Excel, CSV or JSON. 0.80 USD per 1,000 domains.</div>
+<h2>What DMARC policy should I use?</h2>
+<p>Start with p=none and a rua address to collect reports, then move to quarantine and finally reject once all your real senders pass. Gmail and Yahoo require at least p=none for bulk senders since 2024.</p>
+<h2>What does ~all and -all mean in SPF?</h2>
+<p>-all tells receivers to reject mail from servers not in the list. ~all marks it as suspicious. +all allows anyone and should never be used.</p>
+<h2>Why does a subdomain show the parent policy?</h2>
+<p>DMARC is inherited: if a subdomain has no record of its own, receivers use the policy of the main domain. This simple page checks the exact name you enter; the Apify app also follows inheritance.</p>
+<nav style="margin-top:40px;font-size:.9rem">More free tools: <a href="https://kristerkb-pixel.github.io/rowfeed-seo-mcp/website-authority-checker/">Free Website Authority Checker</a> · <a href="https://kristerkb-pixel.github.io/rowfeed-seo-mcp/domain-rating-checker/">Free Domain Rating Checker Alternative</a> · <a href="https://kristerkb-pixel.github.io/rowfeed-seo-mcp/bulk-da-checker/">Free Bulk DA Checker</a> · <a href="https://kristerkb-pixel.github.io/rowfeed-seo-mcp/top-websites/">Top 100 Most Authoritative Websites</a> · <a href="https://kristerkb-pixel.github.io/rowfeed-seo-mcp/domain-age-checker/">Free Domain Age Checker</a> · <a href="https://kristerkb-pixel.github.io/rowfeed-seo-mcp/subdomain-finder/">Free Subdomain Finder</a> · <a href="https://kristerkb-pixel.github.io/rowfeed-seo-mcp/dmarc-checker/">Free DMARC & SPF Checker</a></nav>
+</main>
+<script>
+const host=t=>{t=t.trim().toLowerCase();if(!t||/\s/.test(t))return null;if(t.includes('@')&&!t.includes('/'))t=t.split('@').pop();
+  try{const h=new URL(/^[a-z][a-z0-9+.-]*:\/\//.test(t)?t:'http://'+t).hostname.replace(/^www\./,'').replace(/\.$/,'');return /^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(h)?h:null}catch{return null}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $=id=>document.getElementById(id);
+async function txt(n,t){const r=await fetch('https://dns.google/resolve?name='+encodeURIComponent(n)+'&type='+t);const j=await r.json();
+  return (j.Answer||[]).filter(a=>a.type===(t==='TXT'?16:15)).map(a=>a.data.replace(/^"|"$/g,'').replace(/" "/g,''))}
+function check(dm,spf,mx){const notes=[];let d='missing',s='missing',dc='bad',sc='bad';
+  if(dm.length){const p=(dm[0].match(/;\s*p=(\w+)/i)||[])[1]||'?';d='p='+p.toLowerCase();dc=p==='reject'?'ok':p==='quarantine'?'ok':'warn';
+    if(p==='none')notes.push('DMARC only monitors (p=none).');if(!/rua=/i.test(dm[0]))notes.push('No rua report address.')}else notes.push('No DMARC record: anyone can spoof this domain.');
+  if(spf.length>1){s='2 records';notes.push('More than one SPF record is invalid.')}
+  else if(spf.length){const m=(spf[0].match(/[-~?+]all/)||['no all'])[0];s=m;sc=m==='-all'||m==='~all'?'ok':'bad';if(m==='+all')notes.push('+all lets anyone send as you.');if(m==='?all'||m==='no all')notes.push('SPF does not end with -all or ~all.')}
+  else notes.push(mx.length?'No SPF record.':'No SPF record (fine if the domain sends no mail: then use v=spf1 -all).');
+  if(!mx.length)notes.push('No MX: the domain does not receive mail.');
+  return {d,dc,s,sc,mx:mx.length?mx.length+' server'+(mx.length>1?'s':''):'none',notes:notes.join(' ')||'Looks good.'}}
+$('go').onclick=async()=>{const btn=$('go'),msg=$('msg'),tb=document.querySelector('#out tbody');
+  const lines=$('q').value.split(/[\n,]+/).map(s=>s.trim()).filter(Boolean);
+  const hs=[...new Set(lines.map(host).filter(Boolean))].slice(0,5);
+  if(!hs.length){msg.textContent='Enter at least one domain or email address.';return}
+  btn.disabled=true;msg.textContent='Checking...';tb.innerHTML='';
+  for(const h of hs){let row;try{const [dm,tx,mx]=await Promise.all([txt('_dmarc.'+h,'TXT'),txt(h,'TXT'),txt(h,'MX')]);
+      const r=check(dm.filter(x=>/^v=DMARC1/i.test(x)),tx.filter(x=>/^v=spf1/i.test(x)),mx);
+      row='<td>'+esc(h)+'</td><td class="'+r.dc+'">'+esc(r.d)+'</td><td class="'+r.sc+'">'+esc(r.s)+'</td><td>'+esc(r.mx)+'</td><td>'+esc(r.notes)+'</td>'}
+    catch(e){row='<td>'+esc(h)+'</td><td colspan="4">DNS did not answer, try again.</td>'}
+    const tr=document.createElement('tr');tr.innerHTML=row;tb.appendChild(tr)}
+  $('out').hidden=false;msg.textContent=lines.length>5?'Showing the first 5. Use the Apify app for bulk lists.':'';btn.disabled=false};
+</script>
+</body>
+</html>
