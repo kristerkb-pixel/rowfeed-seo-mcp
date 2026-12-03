@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Bulk Domain Availability Checker (up to 10 domains)</title>
+<meta name="description" content="Free bulk domain availability checker: see if up to 10 domain names are free to register, straight from the registries. Type a name to try .com, .net, .io, .ai and .co at once.">
+<link rel="canonical" href="https://kristerkb-pixel.github.io/rowfeed-seo-mcp/domain-availability-checker/">
+<style>
+:root{--bg:#fff;--fg:#14202b;--mut:#5b6b78;--line:#dde3e8;--acc:#00416e;--card:#f5f8fa}
+@media (prefers-color-scheme:dark){:root{--bg:#0f161c;--fg:#e6edf2;--mut:#9aabb8;--line:#26333d;--acc:#6fb3e6;--card:#16212a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:32px 16px 64px}h1{font-size:1.9rem;line-height:1.2;margin:0 0 8px}
+p.lead{color:var(--mut);margin:0 0 24px}textarea{width:100%;min-height:120px;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);font:inherit}
+button{margin-top:12px;padding:10px 20px;border:0;border-radius:8px;background:var(--acc);color:#fff;font:600 1rem system-ui;cursor:pointer}button:disabled{opacity:.6}
+table{width:100%;border-collapse:collapse;margin-top:24px;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}th{color:var(--mut);font-weight:600;font-size:.85rem}
+.score{font-weight:700}.box{margin-top:32px;padding:16px;border-radius:8px;background:var(--card);border:1px solid var(--line)}a{color:var(--acc)}h2{font-size:1.2rem;margin-top:36px}
+#msg{color:var(--mut);margin-top:12px;min-height:1.5em}
+.ok{color:#1a7f37}.bad{color:#c62828}.warn{color:#b26a00}ul.subs{columns:2;padding-left:18px;font-size:.92rem}@media(max-width:560px){ul.subs{columns:1}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Free Bulk Domain Availability Checker", "url": "https://kristerkb-pixel.github.io/rowfeed-seo-mcp/domain-availability-checker/", "description": "Free bulk domain availability checker: see if up to 10 domain names are free to register, straight from the registries. Type a name to try .com, .net, .io, .ai and .co at once.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How does it know a domain is free?", "acceptedAnswer": {"@type": "Answer", "text": "It asks the registry that runs the ending through RDAP. If the registry has no record of the name, it is not registered. Premium and reserved names can still be blocked, so confirm at a registrar before you plan around a name."}}, {"@type": "Question", "name": "Why does it say \"cannot check\"?", "acceptedAnswer": {"@type": "Answer", "text": "A few country endings (for example .de) have no public RDAP service yet. Use the registry website for those."}}, {"@type": "Question", "name": "Does checking a name reserve it or tell anyone?", "acceptedAnswer": {"@type": "Answer", "text": "No. The page asks the registry directly from your browser. Nothing is stored and no registrar sees the search."}}]}</script>
+</head>
+<body>
+<main>
+<h1>Free Bulk Domain Availability Checker</h1>
+<p class="lead">Check if up to 10 domain names are free to register. Type full domains, or just a name to try it in .com, .net, .io, .ai and .co. Answers come live from the registries through RDAP.</p>
+<label for="q"><strong>Domains or names</strong></label>
+<textarea id="q" spellcheck="false">rowfeedtools
+example.com</textarea>
+<button id="go">Check availability</button>
+<div id="msg" role="status" aria-live="polite"></div>
+<table id="out" hidden><thead><tr><th>Domain</th><th>Status</th><th>Registered</th><th>Expires</th></tr></thead><tbody></tbody></table>
+<div class="box"><strong>Checking hundreds of names?</strong> The <a href="https://apify.com/rowfeed/domain-availability-checker">Domain Availability Checker on Apify</a> checks whole lists in any ending in one run and returns registrar, creation and expiry date for the taken ones. Export to Excel, CSV, JSON or Google Sheets. 0.40 USD per 1,000 domains.</div>
+<h2>How does it know a domain is free?</h2>
+<p>It asks the registry that runs the ending through RDAP. If the registry has no record of the name, it is not registered. Premium and reserved names can still be blocked, so confirm at a registrar before you plan around a name.</p>
+<h2>Why does it say "cannot check"?</h2>
+<p>A few country endings (for example .de) have no public RDAP service yet. Use the registry website for those.</p>
+<h2>Does checking a name reserve it or tell anyone?</h2>
+<p>No. The page asks the registry directly from your browser. Nothing is stored and no registrar sees the search.</p>
+<nav style="margin-top:40px;font-size:.9rem">More free tools: <a href="https://kristerkb-pixel.github.io/rowfeed-seo-mcp/website-authority-checker/">Free Website Authority Checker</a> · <a href="https://kristerkb-pixel.github.io/rowfeed-seo-mcp/domain-rating-checker/">Free Domain Rating Checker Alternative</a> · <a href="https://kristerkb-pixel.github.io/rowfeed-seo-mcp/bulk-da-checker/">Free Bulk DA Checker</a> · <a href="https://kristerkb-pixel.github.io/rowfeed-seo-mcp/top-websites/">Top 100 Most Authoritative Websites</a> · <a href="https://kristerkb-pixel.github.io/rowfeed-seo-mcp/domain-age-checker/">Free Domain Age Checker</a> · <a href="https://kristerkb-pixel.github.io/rowfeed-seo-mcp/subdomain-finder/">Free Subdomain Finder</a> · <a href="https://kristerkb-pixel.github.io/rowfeed-seo-mcp/dmarc-checker/">Free DMARC & SPF Checker</a> · <a href="https://kristerkb-pixel.github.io/rowfeed-seo-mcp/domain-availability-checker/">Free Bulk Domain Availability Checker</a></nav>
+</main>
+<script>
+const host=t=>{t=t.trim().toLowerCase();if(!t||/\s/.test(t))return null;if(t.includes('@')&&!t.includes('/'))t=t.split('@').pop();
+  try{const h=new URL(/^[a-z][a-z0-9+.-]*:\/\//.test(t)?t:'http://'+t).hostname.replace(/^www\./,'').replace(/\.$/,'');return /^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(h)?h:null}catch{return null}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $=id=>document.getElementById(id);
+const TLDS=['com','net','io','ai','co'];
+const fmtD=s=>s?new Date(s).toISOString().slice(0,10):'';
+async function look(d){const r=await fetch('https://rdap.org/domain/'+d);
+  if(r.status===404)return new URL(r.url).hostname==='rdap.org'?{st:'cannot check (no RDAP for this ending)',c:'warn'}:{st:'available',c:'ok'};
+  if(!r.ok)throw new Error(r.status);const j=await r.json();const ev=k=>((j.events||[]).find(e=>e.eventAction===k)||{}).eventDate;
+  return {st:'taken',c:'bad',reg:fmtD(ev('registration')),exp:fmtD(ev('expiration'))}}
+$('go').onclick=async()=>{const btn=$('go'),msg=$('msg'),tb=document.querySelector('#out tbody');
+  const lines=$('q').value.split(/[\n,]+/).map(s=>s.trim().toLowerCase()).filter(Boolean);let ds=[];
+  for(const l of lines){if(/^[a-z0-9-]+$/.test(l))ds.push(...TLDS.map(t=>l+'.'+t));else{const h=host(l);if(h)ds.push(h)}}
+  ds=[...new Set(ds)];const all=ds.length;ds=ds.slice(0,10);
+  if(!ds.length){msg.textContent='Enter a domain like example.com or a name like example.';return}
+  btn.disabled=true;msg.textContent='Checking...';tb.innerHTML='';
+  for(const d of ds){let row;try{const x=await look(d);row='<td>'+esc(d)+'</td><td class="'+x.c+'">'+esc(x.st)+'</td><td>'+esc(x.reg||'')+'</td><td>'+esc(x.exp||'')+'</td>'}
+    catch(e){row='<td>'+esc(d)+'</td><td colspan="3">registry did not answer, try again</td>'}
+    const tr=document.createElement('tr');tr.innerHTML=row;tb.appendChild(tr)}
+  $('out').hidden=false;msg.textContent=all>10?'Showing the first 10. Use the Apify app for long lists.':'';btn.disabled=false};
+</script>
+</body>
+</html>
