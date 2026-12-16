@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Accessibility Checker (WCAG 2.2, runs in your browser)</title>
+<meta name="description" content="Free accessibility checker: paste HTML or use the one-click bookmarklet on any page. WCAG 2.2 AA test with axe-core, every problem with the failing element and how to fix it.">
+<link rel="canonical" href="https://kristerkb-pixel.github.io/rowfeed-seo-mcp/accessibility-checker/">
+<style>
+:root{--bg:#fff;--fg:#14202b;--mut:#5b6b78;--line:#dde3e8;--acc:#00416e;--card:#f5f8fa}
+@media (prefers-color-scheme:dark){:root{--bg:#0f161c;--fg:#e6edf2;--mut:#9aabb8;--line:#26333d;--acc:#6fb3e6;--card:#16212a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:32px 16px 64px}h1{font-size:1.9rem;line-height:1.2;margin:0 0 8px}
+p.lead{color:var(--mut);margin:0 0 24px}textarea{width:100%;min-height:160px;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);font:14px/1.4 ui-monospace,Consolas,monospace}
+select{padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);font:inherit}
+button{margin-top:12px;padding:10px 20px;border:0;border-radius:8px;background:var(--acc);color:#fff;font:600 1rem system-ui;cursor:pointer}button:disabled{opacity:.6}
+table{width:100%;border-collapse:collapse;margin-top:24px}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mut);font-weight:600;font-size:.85rem}
+code{font-size:.85rem;word-break:break-all}.box{margin-top:32px;padding:16px;border-radius:8px;background:var(--card);border:1px solid var(--line)}a{color:var(--acc)}h2{font-size:1.2rem;margin-top:36px}
+#msg{color:var(--mut);margin-top:12px;min-height:1.5em}.critical,.serious{color:#c62828;font-weight:600}.moderate{color:#b26a00}.minor{color:var(--mut)}
+a.bm{display:inline-block;margin:8px 0;padding:8px 16px;border:2px dashed var(--acc);border-radius:8px;font-weight:600;text-decoration:none}
+@media (prefers-color-scheme:dark){button{color:#0f161c}.bad,.critical,.serious{color:#ff8a80}.warn,.moderate{color:#ffb74d}.ok{color:#7ee787}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free Accessibility Checker","url":"https://kristerkb-pixel.github.io/rowfeed-seo-mcp/accessibility-checker/","description":"Free accessibility checker: paste HTML or use the one-click bookmarklet on any page. WCAG 2.2 AA test with axe-core.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is an automated accessibility check enough?","acceptedAnswer":{"@type":"Answer","text":"No. Automated tests find roughly a third to half of WCAG problems, such as missing alt text, low contrast, empty buttons and form fields without labels. Keyboard use, reading order and whether alt text makes sense still need a person."}},{"@type":"Question","name":"Which standard does the European Accessibility Act use?","acceptedAnswer":{"@type":"Answer","text":"The EAA points to EN 301 549, which today maps to WCAG 2.1 AA. Testing against WCAG 2.2 AA covers that and the newer criteria."}},{"@type":"Question","name":"Why does the bookmarklet not work on some sites?","acceptedAnswer":{"@type":"Answer","text":"Sites with a strict Content Security Policy block scripts from other servers, so the bookmarklet cannot load the test engine there. Copy the page source into the box above instead, or use the Apify app, which tests in its own browser."}}]}</script>
+</head>
+<body>
+<main>
+<h1>Free Accessibility Checker</h1>
+<p class="lead">Test a page against WCAG 2.2 AA with axe-core, the open-source engine most professional audit tools use. Everything runs in your own browser. Nothing is uploaded.</p>
+
+<h2 style="margin-top:0">Option 1: check any live page in one click</h2>
+<p>Drag this button to your bookmarks bar. Open the page you want to test and click the bookmark. A panel lists every problem on the page.</p>
+<a class="bm" id="bm" href="#">Accessibility check</a>
+
+<h2>Option 2: paste HTML</h2>
+<label for="q"><strong>Page HTML</strong> (View source, copy, paste)</label>
+<textarea id="q" spellcheck="false"><!doctype html>
+<html><head><title>Test</title></head><body>
+<img src="logo.png">
+<a href="/shop"></a>
+<input type="email" placeholder="Email">
+<p style="color:#aaa;background:#fff">Light grey text</p>
+</body></html></textarea>
+<p><label for="std">Standard </label><select id="std">
+<option value="wcag2a,wcag2aa,wcag21a,wcag21aa,wcag22aa">WCAG 2.2 AA (EAA)</option>
+<option value="wcag2a,wcag2aa,wcag21a,wcag21aa">WCAG 2.1 AA (ADA, Section 508)</option>
+<option value="wcag2a,wcag2aa">WCAG 2.0 AA</option></select></p>
+<button id="go">Check accessibility</button>
+<div id="msg" role="status" aria-live="polite"></div>
+<table id="out" hidden><thead><tr><th>Impact</th><th>Problem</th><th>Elements</th><th>WCAG</th></tr></thead><tbody></tbody></table>
+<iframe id="sb" sandbox="allow-scripts" title="test frame" aria-hidden="true" tabindex="-1" style="position:absolute;left:-10000px;top:0;width:1024px;height:768px;border:0"></iframe>
+
+<div class="box"><strong>Need to audit a whole site or a client list?</strong> The <a href="https://apify.com/rowfeed/accessibility-checker">Accessibility Checker on Apify</a> loads every URL in a real Chrome browser (JavaScript content included) and returns one row per page: PASS, REVIEW or FAIL, a score, the five worst problems and every broken rule with the HTML, a CSS selector and the fix. WCAG 2.2, 2.1 or 2.0, desktop or mobile. Export to Excel, CSV or JSON. 0.02 USD per page, pages that block bots are free.</div>
+
+<h2>Is an automated accessibility check enough?</h2>
+<p>No. Automated tests find roughly a third to half of WCAG problems, such as missing alt text, low contrast, empty buttons and form fields without labels. Keyboard use, reading order and whether alt text makes sense still need a person.</p>
+<h2>Which standard does the European Accessibility Act use?</h2>
+<p>The EAA points to EN 301 549, which today maps to WCAG 2.1 AA. Testing against WCAG 2.2 AA covers that and the newer criteria.</p>
+<h2>Why does the bookmarklet not work on some sites?</h2>
+<p>Sites with a strict Content Security Policy block scripts from other servers, so the bookmarklet cannot load the test engine there. Copy the page source into the box above instead, or use the Apify app, which tests in its own browser.</p>
+<p style="color:var(--mut);font-size:.85rem">Test engine: <a href="https://github.com/dequelabs/axe-core">axe-core</a> by Deque Systems (MPL-2.0), loaded from jsDelivr.</p>
+<nav style="margin-top:40px;font-size:.9rem">More free tools: <a href="https://kristerkb-pixel.github.io/rowfeed-seo-mcp/website-authority-checker/">Free Website Authority Checker</a> · <a href="https://kristerkb-pixel.github.io/rowfeed-seo-mcp/domain-rating-checker/">Free Domain Rating Checker Alternative</a> · <a href="https://kristerkb-pixel.github.io/rowfeed-seo-mcp/bulk-da-checker/">Free Bulk DA Checker</a> · <a href="https://kristerkb-pixel.github.io/rowfeed-seo-mcp/top-websites/">Top 100 Most Authoritative Websites</a> · <a href="https://kristerkb-pixel.github.io/rowfeed-seo-mcp/domain-age-checker/">Free Domain Age Checker</a> · <a href="https://kristerkb-pixel.github.io/rowfeed-seo-mcp/subdomain-finder/">Free Subdomain Finder</a> · <a href="https://kristerkb-pixel.github.io/rowfeed-seo-mcp/dmarc-checker/">Free DMARC & SPF Checker</a> · <a href="https://kristerkb-pixel.github.io/rowfeed-seo-mcp/domain-availability-checker/">Free Bulk Domain Availability Checker</a> · <a href="https://kristerkb-pixel.github.io/rowfeed-seo-mcp/accessibility-checker/">Free Accessibility Checker</a></nav>
+</main>
+<script>
+const AXE='https://cdn.jsdelivr.net/npm/axe-core@4.14.1/axe.min.js';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ORDER={critical:0,serious:1,moderate:2,minor:3};
+// bookmarklet: load axe into the current page, show a removable panel
+$('bm').href="javascript:(()=>{const go=()=>axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}}).then(r=>{const d=document.createElement('div');d.style.cssText='position:fixed;top:10px;right:10px;width:420px;max-height:80vh;overflow:auto;z-index:2147483647;background:#fff;color:#111;font:14px/1.4 sans-serif;border:2px solid #00416e;border-radius:8px;padding:12px;box-shadow:0 4px 20px rgba(0,0,0,.3)';const v=r.violations.sort((a,b)=>['critical','serious','moderate','minor'].indexOf(a.impact)-['critical','serious','moderate','minor'].indexOf(b.impact));d.innerHTML='<b>'+v.length+' WCAG problems</b> <button style=float:right>close</button><ol>'+v.map(x=>'<li><b>'+x.impact+'</b>: '+x.help.replace(/</g,'&lt;')+' ('+x.nodes.length+'x)</li>').join('')+'</ol><small>Bulk audits: apify.com/rowfeed/accessibility-checker</small>';d.querySelector('button').onclick=()=>d.remove();document.body.appendChild(d)});if(window.axe)go();else{const s=document.createElement('script');s.src='"+AXE+"';s.onload=go;s.onerror=()=>alert('This site blocks outside scripts. Paste its HTML into the free checker instead.');document.head.appendChild(s)}})()";
+$('bm').onclick=e=>{e.preventDefault();alert('Drag this button to your bookmarks bar, then click it on the page you want to test.')};
+
+let timer;
+window.addEventListener('message',e=>{if(e.source!==$('sb').contentWindow||!e.data||!e.data.axe)return;clearTimeout(timer);show(e.data)});
+function show(d){const btn=$('go'),msg=$('msg'),tb=document.querySelector('#out tbody');btn.disabled=false;
+  if(d.error){msg.textContent='The test could not run: '+d.error;return}
+  const v=d.violations.sort((a,b)=>ORDER[a.impact]-ORDER[b.impact]);
+  msg.textContent=v.length?v.length+' rules fail, '+d.passes+' pass. '+d.incomplete+' need a manual look.':'No automated failures ('+d.passes+' rules pass). Check keyboard use and alt text by hand.';
+  tb.innerHTML=v.map(x=>'<tr><td class="'+x.impact+'">'+x.impact+'</td><td><a href="'+esc(x.helpUrl)+'">'+esc(x.help)+'</a><br><code>'+esc(x.html)+'</code></td><td>'+x.count+'</td><td>'+esc(x.wcag)+'</td></tr>').join('');
+  $('out').hidden=!v.length}
+$('go').onclick=()=>{const html=$('q').value.trim();if(!html){$('msg').textContent='Paste the HTML of a page first.';return}
+  // drop scripts so the pasted page stays static; the frame is sandboxed with its own opaque origin
+  const doc=new DOMParser().parseFromString(html,'text/html');doc.querySelectorAll('script').forEach(s=>s.remove());
+  const tags=$('std').value.split(',');
+  const runner='<script src="'+AXE+'"><\/script><script>window.onload=()=>axe.run(document,{runOnly:{type:"tag",values:'+JSON.stringify(tags)+'}}).then(r=>parent.postMessage({axe:1,passes:r.passes.length,incomplete:r.incomplete.length,violations:r.violations.map(v=>({impact:v.impact||"minor",help:v.help,helpUrl:v.helpUrl,count:v.nodes.length,html:(v.nodes[0]||{}).html||"",wcag:v.tags.filter(t=>/^wcag\\d{3,}/.test(t)).map(t=>t.slice(4).split("").join(".")).join(", ")}))},"*")).catch(e=>parent.postMessage({axe:1,error:String(e)},"*"))<\/script>';
+  $('sb').srcdoc='<!doctype html>'+doc.documentElement.outerHTML.replace(/<\/body>/i,runner+'</body>');
+  $('go').disabled=true;$('msg').textContent='Testing...';$('out').hidden=true;
+  timer=setTimeout(()=>{$('go').disabled=false;$('msg').textContent='No answer. Check your connection (the test engine loads from jsDelivr).'},20000)};
+</script>
+</body>
+</html>
