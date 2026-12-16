@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Long Tail Keyword Generator (Google suggestions, no signup)</title>
+<meta name="description" content="Free long tail keyword generator: type one seed keyword and get hundreds of real Google search suggestions, A to Z and question keywords, for any country. Copy or download as CSV.">
+<link rel="canonical" href="https://kristerkb-pixel.github.io/rowfeed-seo-mcp/long-tail-keyword-generator/">
+<style>
+:root{--bg:#fff;--fg:#14202b;--mut:#5b6b78;--line:#dde3e8;--acc:#00416e;--card:#f5f8fa}
+@media (prefers-color-scheme:dark){:root{--bg:#0f161c;--fg:#e6edf2;--mut:#9aabb8;--line:#26333d;--acc:#6fb3e6;--card:#16212a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:32px 16px 64px}h1{font-size:1.9rem;line-height:1.2;margin:0 0 8px}
+p.lead{color:var(--mut);margin:0 0 24px}input,select{padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);font:inherit}
+#q{width:100%}.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;align-items:center}
+button{padding:10px 20px;border:0;border-radius:8px;background:var(--acc);color:#fff;font:600 1rem system-ui;cursor:pointer}button:disabled{opacity:.6}
+button.sec{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+.box{margin-top:32px;padding:16px;border-radius:8px;background:var(--card);border:1px solid var(--line)}a{color:var(--acc)}h2{font-size:1.2rem;margin-top:36px}
+#msg{color:var(--mut);margin-top:12px;min-height:1.5em}
+ul.kw{columns:2;padding-left:18px;font-size:.95rem}@media(max-width:560px){ul.kw{columns:1}}
+h3{font-size:1rem;margin:20px 0 4px}
+@media (prefers-color-scheme:dark){button{color:#0f161c}button.sec{color:var(--acc)}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Free Long Tail Keyword Generator", "url": "https://kristerkb-pixel.github.io/rowfeed-seo-mcp/long-tail-keyword-generator/", "description": "Free long tail keyword generator: type one seed keyword and get hundreds of real Google search suggestions, A to Z and question keywords, for any country.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Where do the keywords come from?", "acceptedAnswer": {"@type": "Answer", "text": "From Google autocomplete, the suggestions Google shows while people type in the search box. Each one is something real people search for. The page asks Google for the seed keyword, the seed plus every letter from a to z, and the seed with question words like how, what and why."}}, {"@type": "Question", "name": "Does it show search volume?", "acceptedAnswer": {"@type": "Answer", "text": "No. Google autocomplete does not give volumes. Copy the list into the Keyword Search Volume app on Apify to get monthly volume, CPC and competition from Google Ads data."}}, {"@type": "Question", "name": "What is a long tail keyword?", "acceptedAnswer": {"@type": "Answer", "text": "A search phrase of three or more words, like 'running shoes for flat feet' instead of 'running shoes'. Each one has fewer searches, but they are easier to rank for and the searcher usually knows what they want."}}]}</script>
+</head>
+<body>
+<main>
+<h1>Free Long Tail Keyword Generator</h1>
+<p class="lead">Type one seed keyword. The page collects the real Google search suggestions for it, the seed plus every letter from A to Z, and question keywords. Usually 150 to 400 ideas in a few seconds. No signup.</p>
+<label for="q"><strong>Seed keyword</strong></label>
+<input id="q" value="running shoes" spellcheck="false" autocomplete="off">
+<div class="row">
+<label>Country <select id="gl">
+<option value="us|en">United States</option><option value="gb|en">United Kingdom</option><option value="ca|en">Canada</option><option value="au|en">Australia</option><option value="in|en">India</option><option value="de|de">Germany</option><option value="fr|fr">France</option><option value="es|es">Spain</option><option value="it|it">Italy</option><option value="nl|nl">Netherlands</option><option value="se|sv">Sweden</option><option value="no|no">Norway</option><option value="dk|da">Denmark</option><option value="br|pt">Brazil</option><option value="mx|es">Mexico</option><option value="pl|pl">Poland</option>
+</select></label>
+<label><input type="checkbox" id="qs" checked> Question keywords</label>
+</div>
+<div class="row"><button id="go">Generate keywords</button><button id="cp" class="sec" hidden>Copy all</button><button id="csv" class="sec" hidden>Download CSV</button></div>
+<div id="msg" role="status" aria-live="polite"></div>
+<div id="cta" class="box" hidden><strong>Next step: which of these are worth writing about?</strong> Click "Copy all" and paste the list into <a href="https://apify.com/rowfeed/keyword-search-volume">Keyword Search Volume on Apify</a> to get monthly search volume, CPC, competition and (optional) keyword difficulty per keyword, for any country. For big lists, <a href="https://apify.com/rowfeed/keyword-search-volume-bulk">Bulk Keyword Search Volume</a> does up to 1,000 keywords for about 0.60 USD. Apify gives new accounts free monthly credit.</div>
+<div id="out"></div>
+<h2>Where do the keywords come from?</h2>
+<p>From Google autocomplete, the suggestions Google shows while people type in the search box. Each one is something real people search for. The page asks Google for the seed keyword, the seed plus every letter from a to z, and the seed with question words like how, what and why. Everything runs in your browser.</p>
+<h2>Does it show search volume?</h2>
+<p>No. Google autocomplete does not give volumes. Copy the list into the <a href="https://apify.com/rowfeed/keyword-search-volume">Keyword Search Volume app</a> to get monthly volume, CPC and competition from Google Ads data.</p>
+<h2>What is a long tail keyword?</h2>
+<p>A search phrase of three or more words, like "running shoes for flat feet" instead of "running shoes". Each one has fewer searches, but they are easier to rank for and the searcher usually knows what they want.</p>
+<nav style="margin-top:40px;font-size:.9rem">More free tools: <a href="https://kristerkb-pixel.github.io/rowfeed-seo-mcp/website-authority-checker/">Free Website Authority Checker</a> · <a href="https://kristerkb-pixel.github.io/rowfeed-seo-mcp/domain-rating-checker/">Free Domain Rating Checker Alternative</a> · <a href="https://kristerkb-pixel.github.io/rowfeed-seo-mcp/bulk-da-checker/">Free Bulk DA Checker</a> · <a href="https://kristerkb-pixel.github.io/rowfeed-seo-mcp/top-websites/">Top 100 Most Authoritative Websites</a> · <a href="https://kristerkb-pixel.github.io/rowfeed-seo-mcp/domain-age-checker/">Free Domain Age Checker</a> · <a href="https://kristerkb-pixel.github.io/rowfeed-seo-mcp/subdomain-finder/">Free Subdomain Finder</a> · <a href="https://kristerkb-pixel.github.io/rowfeed-seo-mcp/dmarc-checker/">Free DMARC & SPF Checker</a> · <a href="https://kristerkb-pixel.github.io/rowfeed-seo-mcp/domain-availability-checker/">Free Bulk Domain Availability Checker</a> · <a href="https://kristerkb-pixel.github.io/rowfeed-seo-mcp/accessibility-checker/">Free Accessibility Checker</a> · <a href="https://kristerkb-pixel.github.io/rowfeed-seo-mcp/long-tail-keyword-generator/">Free Long Tail Keyword Generator</a></nav>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const QW={en:['how','what','why','when','where','which','who','can','is','are','best','vs','for','near me','without','with'],de:['wie','was','warum','wann','wo','welche','beste','für','ohne','mit'],fr:['comment','quoi','pourquoi','quand','où','quel','meilleur','pour','sans','avec'],es:['cómo','qué','por qué','cuándo','dónde','cuál','mejor','para','sin','con'],it:['come','cosa','perché','quando','dove','quale','migliore','per','senza','con'],nl:['hoe','wat','waarom','wanneer','waar','welke','beste','voor','zonder','met'],sv:['hur','vad','varför','när','var','vilken','bästa','för','utan','med'],no:['hvordan','hva','hvorfor','når','hvor','hvilken','beste','for','uten','med'],da:['hvordan','hvad','hvorfor','hvornår','hvor','hvilken','bedste','til','uden','med'],pt:['como','o que','por que','quando','onde','qual','melhor','para','sem','com'],pl:['jak','co','dlaczego','kiedy','gdzie','który','najlepszy','dla','bez','z']};
+let n=0;
+function suggest(q,gl,hl){return new Promise(res=>{const cb='__s'+(n++),s=document.createElement('script');let done=false;
+  const end=v=>{if(done)return;done=true;delete window[cb];s.remove();res(v)};
+  window[cb]=d=>end(Array.isArray(d)&&Array.isArray(d[1])?d[1]:[]);s.onerror=()=>end([]);setTimeout(()=>end([]),8000);
+  s.src='https://suggestqueries.google.com/complete/search?client=chrome&hl='+hl+'&gl='+gl+'&q='+encodeURIComponent(q)+'&callback='+cb;document.head.appendChild(s)})}
+let groups=[];
+$('go').onclick=async()=>{const seed=$('q').value.trim().replace(/\s+/g,' ').toLowerCase();const msg=$('msg');
+  if(!seed){msg.textContent='Type a seed keyword first.';return}
+  const [gl,hl]=$('gl').value.split('|');$('go').disabled=true;$('out').innerHTML='';
+  const jobs=[['Top suggestions',seed]];for(const c of 'abcdefghijklmnopqrstuvwxyz')jobs.push(['A to Z',seed+' '+c]);
+  if($('qs').checked)for(const w of (QW[hl]||QW.en))jobs.push(['Questions and modifiers',['for','vs','near me','without','with','für','ohne','mit','pour','sans','avec','para','sin','con','per','senza','voor','zonder','met','för','utan','med','uten','til','uden','dla','bez','z','sem','com'].includes(w)?seed+' '+w:w+' '+seed]);
+  const seen=new Set(),by={};let k=0;
+  const work=async()=>{while(k<jobs.length){const [g,q]=jobs[k++];msg.textContent='Asking Google... '+Math.min(k,jobs.length)+' of '+jobs.length;
+    for(const s of await suggest(q,gl,hl)){const t=s.trim().toLowerCase();if(t&&t!==seed&&!seen.has(t)){seen.add(t);(by[g]=by[g]||[]).push(t)}}}};
+  await Promise.all([work(),work(),work(),work()]);
+  groups=Object.entries(by);const total=seen.size;
+  $('out').innerHTML=groups.map(([g,l])=>'<h3>'+esc(g)+' ('+l.length+')</h3><ul class="kw">'+l.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>').join('');
+  msg.textContent=total?total+' keyword ideas for "'+seed+'".':'Google returned no suggestions. Try a shorter or more common seed keyword.';
+  $('cp').hidden=$('csv').hidden=$('cta').hidden=!total;$('go').disabled=false};
+const all=()=>groups.flatMap(([,l])=>l);
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText(all().join('\n'));$('msg').textContent='Copied '+all().length+' keywords.'}catch{$('msg').textContent='Copy failed. Select the list and copy by hand.'}};
+$('csv').onclick=()=>{const rows=[['keyword','group']].concat(groups.flatMap(([g,l])=>l.map(x=>[x,g])));
+  const b=new Blob([rows.map(r=>r.map(v=>'"'+v.replace(/"/g,'""')+'"').join(',')).join('\n')],{type:'text/csv'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='keywords-'+$('q').value.trim().replace(/\W+/g,'-')+'.csv';a.click()};
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter')$('go').click()});
+</script>
+</body>
+</html>
