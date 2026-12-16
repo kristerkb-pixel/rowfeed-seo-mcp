@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search Volume and Domain Authority in Google Sheets (free script)</title>
+<meta name="description" content="Get Google search volume, CPC, keyword difficulty and Moz-style Domain Authority for a whole column in Google Sheets. Free Apps Script, pay per row on Apify, no subscription.">
+<link rel="canonical" href="https://kristerkb-pixel.github.io/rowfeed-seo-mcp/google-sheets-seo/">
+<style>
+:root{--bg:#fff;--fg:#14202b;--mut:#5b6b78;--line:#dde3e8;--acc:#00416e;--card:#f5f8fa}
+@media (prefers-color-scheme:dark){:root{--bg:#0f161c;--fg:#e6edf2;--mut:#9aabb8;--line:#26333d;--acc:#6fb3e6;--card:#16212a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:32px 16px 64px}h1{font-size:1.9rem;line-height:1.2;margin:0 0 8px}
+p.lead{color:var(--mut);margin:0 0 24px}a{color:var(--acc)}h2{font-size:1.2rem;margin-top:36px}
+button{padding:10px 20px;border:0;border-radius:8px;background:var(--acc);color:#fff;font:600 1rem system-ui;cursor:pointer}
+pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;max-height:260px;overflow:auto;font-size:.8rem}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-variant-numeric:tabular-nums;font-size:.92rem}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}th{color:var(--mut);font-weight:600}
+.box{margin-top:24px;padding:16px;border-radius:8px;background:var(--card);border:1px solid var(--line)}#msg{color:var(--mut);margin-left:12px}
+ol li{margin-bottom:6px}
+@media (prefers-color-scheme:dark){button{color:#0f161c}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "The script is free. Each run is billed to your own Apify account at the Actor's price: search volume is $0.04 per list of up to 100 keywords plus $0.003 per keyword with data; Domain Authority is $0.13 per batch plus $0.002 per domain. The free Apify plan includes monthly credit."}}, {"@type": "Question", "name": "Is my token safe?", "acceptedAnswer": {"@type": "Answer", "text": "The token is stored in your own Google account's user properties, not in the sheet, so people you share the sheet with cannot see it. The script only talks to api.apify.com."}}, {"@type": "Question", "name": "Does it recalculate and charge me every time I open the sheet?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is a menu command, not a formula. It runs only when you click it and writes plain values into the sheet."}}]}</script>
+</head>
+<body>
+<main>
+<h1>Search Volume and Domain Authority in Google Sheets</h1>
+<p class="lead">Select a column of keywords or domains, click a menu, and the numbers appear in the columns next to it. Google Ads search volume, CPC, competition, 3-month trend, keyword difficulty and intent, or Domain Authority, Page Authority and spam score. Free script, you pay per row, no subscription.</p>
+<p>What it looks like after one click:</p>
+<table><thead><tr><th>Keyword</th><th>Search volume</th><th>CPC (USD)</th><th>Competition</th><th>Trend 3m %</th><th>Keyword difficulty</th><th>Intent</th></tr></thead><tbody>
+<tr><td>running shoes for beginners</td><td>3600</td><td>1.08</td><td>HIGH</td><td>12.2</td><td>6</td><td>commercial</td></tr>
+<tr><td>how to clean running shoes</td><td>1300</td><td>0.26</td><td>LOW</td><td>21.4</td><td>6</td><td>informational</td></tr></tbody></table>
+<h2>Set it up in 2 minutes</h2>
+<ol>
+<li>Create a free <a href="https://console.apify.com/sign-up">Apify account</a> and copy your API token from Settings &gt; API &amp; Integrations.</li>
+<li>In your Google Sheet: Extensions &gt; Apps Script. Delete what is there, paste the script below and click Save.</li>
+<li>Reload the sheet. A <strong>Rowfeed SEO</strong> menu appears. Use <em>Set Apify API token</em> once (Google asks you to allow the script to connect to an external service).</li>
+<li>Select your keywords or domains in one column and choose a command from the menu.</li>
+</ol>
+<p><button id="cp">Copy script</button><span id="msg" role="status" aria-live="polite"></span> <a href="rowfeed-seo.gs" download>Download rowfeed-seo.gs</a></p>
+<pre id="code">Loading...</pre>
+<div class="box"><strong>Menu commands</strong><br>
+Search volume + CPC for selected keywords: <a href="https://apify.com/rowfeed/keyword-search-volume">Keyword Search Volume</a>, $0.04 per list of up to 100 keywords plus $0.003 per keyword with data (100 keywords about $0.34).<br>
+Search volume + CPC + difficulty: the same plus keyword difficulty and search intent (2 extra lookups per 100 keywords).<br>
+Domain Authority (DA/PA): <a href="https://apify.com/rowfeed/da-pa-checker">DA PA Checker</a>, $0.13 per batch of up to 500 plus $0.002 per domain (100 domains about $0.33).<br>
+Set country and language: any Google Ads country, for example United Kingdom / English or Germany / German.</div>
+<h2>What does it cost?</h2>
+<p>The script is free. Each run is billed to your own Apify account at the prices above. The free Apify plan includes monthly credit, enough to try it on a real list.</p>
+<h2>Is my token safe?</h2>
+<p>The token is stored in your own Google account's user properties, not in the sheet, so people you share the sheet with cannot see it. The script only talks to api.apify.com, and you can read every line of it above.</p>
+<h2>Does it recalculate and charge me every time I open the sheet?</h2>
+<p>No. It is a menu command, not a formula. It runs only when you click it and writes plain values into the sheet. If the columns to the right already hold data, it asks before overwriting and otherwise inserts new columns.</p>
+<nav style="margin-top:40px;font-size:.9rem">More free tools: <a href="https://kristerkb-pixel.github.io/rowfeed-seo-mcp/long-tail-keyword-generator/">Free Long Tail Keyword Generator</a> · <a href="https://kristerkb-pixel.github.io/rowfeed-seo-mcp/bulk-da-checker/">Free Bulk DA Checker</a> · <a href="https://kristerkb-pixel.github.io/rowfeed-seo-mcp/website-authority-checker/">Free Website Authority Checker</a> · <a href="https://kristerkb-pixel.github.io/rowfeed-seo-mcp/domain-rating-checker/">Free Domain Rating Checker Alternative</a> · <a href="https://kristerkb-pixel.github.io/rowfeed-seo-mcp/accessibility-checker/">Free Accessibility Checker</a></nav>
+</main>
+<script>
+fetch('rowfeed-seo.gs').then(r=>r.text()).then(t=>{document.getElementById('code').textContent=t;
+document.getElementById('cp').onclick=async()=>{try{await navigator.clipboard.writeText(t);document.getElementById('msg').textContent='Copied. Paste it in Extensions > Apps Script.'}catch{document.getElementById('msg').textContent='Copy failed. Select the code and copy by hand.'}}});
+</script>
+</body>
+</html>
