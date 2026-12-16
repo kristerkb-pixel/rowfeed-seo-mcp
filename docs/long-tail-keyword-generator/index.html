@@ -27,7 +27,7 @@ h3{font-size:1rem;margin:20px 0 4px}
 <body>
 <main>
 <h1>Free Long Tail Keyword Generator</h1>
-<p class="lead">Type one seed keyword. The page collects the real Google search suggestions for it, the seed plus every letter from A to Z, and question keywords. Usually 150 to 400 ideas in a few seconds. No signup.</p>
+<p class="lead">Type one seed keyword. The page collects the real Google search suggestions for it, the seed plus every letter from A to Z, and question keywords. Usually 300 to 600 ideas in a few seconds. No signup.</p>
 <label for="q"><strong>Seed keyword</strong></label>
 <input id="q" value="running shoes" spellcheck="false" autocomplete="off">
 <div class="row">
@@ -67,7 +67,7 @@ $('go').onclick=async()=>{const seed=$('q').value.trim().replace(/\s+/g,' ').toL
   const work=async()=>{while(k<jobs.length){const [g,q]=jobs[k++];msg.textContent='Asking Google... '+Math.min(k,jobs.length)+' of '+jobs.length;
     for(const s of await suggest(q,gl,hl)){const t=s.trim().toLowerCase();if(t&&t!==seed&&!seen.has(t)){seen.add(t);(by[g]=by[g]||[]).push(t)}}}};
   await Promise.all([work(),work(),work(),work()]);
-  groups=Object.entries(by);const total=seen.size;
+  groups=['Top suggestions','A to Z','Questions and modifiers'].filter(g=>by[g]).map(g=>[g,by[g]]);const total=seen.size;
   $('out').innerHTML=groups.map(([g,l])=>'<h3>'+esc(g)+' ('+l.length+')</h3><ul class="kw">'+l.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>').join('');
   msg.textContent=total?total+' keyword ideas for "'+seed+'".':'Google returned no suggestions. Try a shorter or more common seed keyword.';
   $('cp').hidden=$('csv').hidden=$('cta').hidden=!total;$('go').disabled=false};
