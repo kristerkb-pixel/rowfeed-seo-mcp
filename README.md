@@ -5,7 +5,7 @@ Licensed data (DataForSEO's Google SERP, Amazon, Google Ads and ranking data) pl
 
 | Tool | What it returns | Price |
 |---|---|---|
-| [AI Search Visibility Tracker](https://apify.com/rowfeed/ai-search-visibility-tracker) | Asks ChatGPT, Google AI Mode, Gemini and Perplexity your prompts: is your brand mentioned, its position versus competitors, cited sources and the full answer | $0.04 per answer ($0.03 until 31 Oct 2026) |
+| [ChatGPT Scraper & AI Visibility](https://apify.com/rowfeed/ai-search-visibility-tracker) | Asks ChatGPT, Gemini, Google AI Mode and Perplexity up to 2,000 questions per run and returns every answer with its sources; optional check of whether your brand is named, how early and next to which competitors | $0.01 per answer (Perplexity $0.04) |
 | [Google Search Results API](https://apify.com/rowfeed/google-serp-api) | Google results for any query, country, language and device: organic, ads, featured snippet, People Also Ask, AI overview, local pack, and your domain's rank | $3 per 1,000 searches |
 | [Google Images API](https://apify.com/rowfeed/google-images-api) | Every image Google Images shows for a search in any country and language: full-size image URL, thumbnail, title, the page it is on and its website, plus related searches; up to 700 per search | $2 per 1,000 images + $0.001 per search per 100 images asked for |
 | [Google News Monitor](https://apify.com/rowfeed/google-news-monitor) | Google News articles for any query or topic in any edition: headline, source, time and publisher URL; monitor mode returns only new articles | $1 per 1,000 articles ($2 from 30 Oct 2026) |
