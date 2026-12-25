@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Semrush API Pricing vs Ahrefs API Pricing: Free Calculator</title>
+<meta name="description" content="Semrush API pricing next to Ahrefs, DataForSEO and pay-per-use apps. Enter how many keywords and backlinks you need and see the monthly cost of each.">
+<link rel="canonical" href="https://kristerkb-pixel.github.io/rowfeed-seo-mcp/seo-api-pricing-calculator/">
+<style>
+:root{--bg:#fff;--fg:#14202b;--mut:#5b6b78;--line:#dde3e8;--acc:#00416e;--card:#f5f8fa}
+@media (prefers-color-scheme:dark){:root{--bg:#0f161c;--fg:#e6edf2;--mut:#9aabb8;--line:#26333d;--acc:#6fb3e6;--card:#16212a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:32px 16px 64px}h1{font-size:1.9rem;line-height:1.2;margin:0 0 8px}
+p.lead{color:var(--mut);margin:0 0 24px}input,select{padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);font:inherit}
+#q{width:100%}.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;align-items:center}
+button{padding:10px 20px;border:0;border-radius:8px;background:var(--acc);color:#fff;font:600 1rem system-ui;cursor:pointer}button:disabled{opacity:.6}
+button.sec{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+.box{margin-top:32px;padding:16px;border-radius:8px;background:var(--card);border:1px solid var(--line)}a{color:var(--acc)}h2{font-size:1.2rem;margin-top:36px}
+#msg{color:var(--mut);margin-top:12px;min-height:1.5em}
+ul.kw{columns:2;padding-left:18px;font-size:.95rem}@media(max-width:560px){ul.kw{columns:1}}
+h3{font-size:1rem;margin:20px 0 4px}
+@media (prefers-color-scheme:dark){button{color:#0f161c}button.sec{color:var(--acc)}}
+table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}.scroll{overflow-x:auto}label.f{flex:1 1 200px}label.f input{width:100%;margin-top:4px}tr.best td{background:var(--card);font-weight:600}small{color:var(--mut)}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "SEO API Pricing Calculator", "url": "https://kristerkb-pixel.github.io/rowfeed-seo-mcp/seo-api-pricing-calculator/", "description": "Semrush API pricing next to Ahrefs, DataForSEO and pay-per-use apps. Enter how many keywords and backlinks you need and see the monthly cost of each.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does the Semrush API cost?", "acceptedAnswer": {"@type": "Answer", "text": "The Semrush SEO API plan is $599 a month, or $499.92 a month when billed yearly. It includes 1,000,000 API units a month, and unused units do not roll over. A keyword overview or organic keyword costs 10 units per line and a backlink costs 40."}}, {"@type": "Question", "name": "How much does the Ahrefs API cost?", "acceptedAnswer": {"@type": "Answer", "text": "API access comes with the normal Ahrefs plans: Lite at $129 a month with 200,000 units, Standard at $249 with 800,000 and Advanced at $449 with 2,000,000. Each request costs at least 50 units. Above that, you pay per row for the fields you ask for: 1 unit for most fields, and 5 or 10 for some metrics."}}, {"@type": "Question", "name": "Is there a cheaper way to get SEO data by API?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if you do not need the Semrush or Ahrefs databases themselves. DataForSEO has the lowest price per row, with a $50 first payment, and suits people who write code. Apps on Apify charge per lookup and can be run from a web form, an API or Google Sheets."}}, {"@type": "Question", "name": "Are the numbers the same in every tool?", "acceptedAnswer": {"@type": "Answer", "text": "No. Each company estimates search volume and traffic in its own way and has its own list of backlinks. If your reports must show Ahrefs or Semrush numbers, you need that company's API."}}]}</script>
+</head>
+<body>
+<main>
+<h1>Semrush API pricing and Ahrefs API pricing, calculated</h1>
+<p class="lead">Type in what you need each month. The table shows what it costs with Semrush, Ahrefs, DataForSEO and our own pay-per-use apps.</p>
+<div class="row">
+<label class="f">Keywords to get search volume for<input id="k" type="number" min="0" value="5000"></label>
+<label class="f">Keywords that websites rank for<input id="o" type="number" min="0" value="5000"></label>
+<label class="f">Backlinks<input id="b" type="number" min="0" value="5000"></label>
+<label class="f">Websites you look up<input id="d" type="number" min="1" value="10"></label>
+<label class="f">Ahrefs units per row<input id="u" type="number" min="1" value="25"></label>
+</div>
+<p><small>Ahrefs charges 1, 5 or 10 units for each field you ask for. 25 units per row is our assumption, so change it to match your fields.</small></p>
+<div class="scroll"><table><thead><tr><th>Service</th><th>Cost per month</th><th>What that covers</th></tr></thead><tbody id="rows" aria-live="polite"></tbody></table></div>
+<p><small>Monthly billing, before tax. Prices were read from each company's own pages on 25 December 2026 and can change. This page is made by Rowfeed, which sells the apps in the last row. Those apps get their data from DataForSEO.</small></p>
+<div class="box"><strong>Only need the data now and then?</strong> These apps have no Rowfeed subscription, and you can export to CSV or Excel:
+<ul><li><a href="https://apify.com/rowfeed/keyword-search-volume-bulk">Bulk search volume</a>: $0.60 for up to 1,000 keywords</li>
+<li><a href="https://apify.com/rowfeed/competitor-keywords">Keywords a website ranks for</a>: $0.02 per lookup and $0.002 per keyword</li>
+<li><a href="https://apify.com/rowfeed/backlink-checker">Backlink checker</a>: $0.04 per lookup and $0.003 per backlink from 31 December 2026</li></ul>
+For a short list, <a href="https://apify.com/rowfeed/keyword-search-volume">Keyword Search Volume</a> gives 100 keywords a month on the free Apify plan.</div>
+<h2>How much does the Semrush API cost?</h2>
+<p>The Semrush SEO API plan is $599 a month, or $499.92 a month when billed yearly. It includes 1,000,000 API units a month, and unused units do not roll over. A keyword overview or organic keyword costs 10 units per line and a backlink costs 40.</p>
+<h2>How much does the Ahrefs API cost?</h2>
+<p>API access comes with the normal Ahrefs plans: Lite at $129 a month with 200,000 units, Standard at $249 with 800,000 and Advanced at $449 with 2,000,000. Each request costs at least 50 units. Above that, you pay per row for the fields you ask for: 1 unit for most fields, and 5 or 10 for some metrics.</p>
+<h2>Is there a cheaper way to get SEO data by API?</h2>
+<p>Yes, if you do not need the Semrush or Ahrefs databases themselves. DataForSEO has the lowest price per row, with a $50 first payment, and suits people who write code. Apps on Apify charge per lookup and can be run from a web form, an API or Google Sheets.</p>
+<h2>Are the numbers the same in every tool?</h2>
+<p>No. Each company estimates search volume and traffic in its own way and has its own list of backlinks. If your reports must show Ahrefs or Semrush numbers, you need that company's API.</p>
+<h2>Which one should you choose?</h2>
+<p>Pick Semrush or Ahrefs if you already use their tools or your clients expect their numbers. Pick DataForSEO if you are building software and can write the code. Our apps fit people who need a few thousand rows and want them in a spreadsheet.</p>
+<h2>Sources</h2>
+<ul><li><a href="https://www.semrush.com/pricing/semrush-api/">Semrush API plans</a> and <a href="https://developer.semrush.com/api/v3/seo/keyword-reports/">units per line</a></li><li><a href="https://ahrefs.com/pricing">Ahrefs plans</a> and <a href="https://docs.ahrefs.com/api/docs/limits-consumption">how units are counted</a></li><li><a href="https://dataforseo.com/pricing">DataForSEO pricing</a></li><li><a href="https://apify.com/pricing">Apify plans</a></li></ul>
+<nav style="margin-top:32px"><a href="../">More free SEO tools</a></nav>
+</main>
+<script>
+// Prices read from each company's own pages on 25 December 2026.
+function costs(k,o,d,b,u){
+  const c=n=>Math.ceil(n/1000), looks=o?Math.max(d,c(o)):0, bl=b?Math.max(d,c(b)):0;
+  const sem=k*10+o*10+b*40;
+  const ah=[['Lite',129,2e5,100],['Standard',249,8e5,250],['Advanced',449,2e6,500]].map(([n,p,inc,max])=>{
+    const part=(rows,sites)=>{if(!rows)return 0;const r=Math.max(sites,Math.ceil(rows/max));return Math.max(50*r,rows*u)};
+    return [n,p,inc,part(k,1)+part(o,d)+part(b,d)]}).find(x=>x[3]<=x[2]);
+  const dfs=c(k)*0.06+(o?looks*0.012+o*0.00012:0)+(b?bl*0.024+b*0.000036:0);
+  const row=c(k)*0.6+(o?looks*0.02+o*0.002:0)+(b?bl*0.04+b*0.003:0);
+  return {sem:{units:sem,usd:sem<=1e6?599:null},ah:ah?{plan:ah[0],usd:ah[1],units:ah[3]}:null,dfs,row,rowTotal:Math.max(19,row)};
+}
+if(typeof document!=='undefined'){
+const $=i=>document.getElementById(i),n=i=>Math.min(1e9,Math.max(0,Math.floor(+$(i).value||0))),usd=x=>'$'+x.toLocaleString('en-US',{minimumFractionDigits:x%1?2:0,maximumFractionDigits:2}),num=x=>Math.round(x).toLocaleString('en-US');
+const draw=()=>{const r=costs(n('k'),n('o'),Math.max(1,n('d')),n('b'),Math.max(1,n('u')));
+  const L=[['Semrush API',r.sem.usd,'SEO API plan, 1,000,000 units included. You need '+num(r.sem.units)+'.'+(r.sem.usd?'':' More units are sold on request.')],
+  ['Ahrefs API',r.ah&&r.ah.usd,r.ah?r.ah.plan+' plan. You need about '+num(r.ah.units)+' units.':'More than the 2,000,000 units in the Advanced plan. Enterprise or extra units.'],
+  ['DataForSEO',r.dfs,'Pay per call, for people who write code. The first payment is at least $50, and the balance does not expire.'],
+  ['Rowfeed apps on Apify',r.rowTotal,'Usage '+usd(r.row)+'. Needs a paid Apify plan, from $19 a month, and that $19 counts toward usage.']];
+  $('rows').innerHTML=L.map(([a,p,t])=>'<tr><td>'+a+'</td><td>'+(p==null?'Ask sales':usd(p))+'</td><td>'+t+'</td></tr>').join('')};
+for(const i of ['k','o','d','b','u'])$(i).addEventListener('input',draw);draw();
+}
+</script>
+</body>
+</html>
