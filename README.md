@@ -163,6 +163,17 @@ Small free versions of some of the tools, running in your browser:
 - [Bulk Domain Availability Checker](https://kristerkb-pixel.github.io/rowfeed-seo-mcp/domain-availability-checker/): free or taken, straight from the registries
 - [Top 100 most authoritative websites](https://kristerkb-pixel.github.io/rowfeed-seo-mcp/top-websites/)
 
+## Dify templates
+
+Ready-made workflows that run a Rowfeed Actor and let an AI model work on the result. Open one in Dify and paste your own Apify token.
+
+- [Keyword opportunity brief](https://marketplace.dify.ai/template/rowfeed/3202fc4a-e01b-4071-8341-7afc223e87ec): search volume for up to 50 keywords and a brief on which ones to go for
+- [Local business leads](https://marketplace.dify.ai/template/rowfeed/254bc58e-6388-42f8-aab3-72c79a9d7f5d): businesses from Google Maps with an opening line for each
+- [Website SEO audit to fix list](https://marketplace.dify.ai/template/rowfeed/b112f5f2-79ef-4c43-8d45-cae36f355271)
+- [Bank statement and invoice PDF checker](https://marketplace.dify.ai/template/rowfeed/b052ee7b-fcac-4e16-8d67-ae61a1d281d7)
+- [Shopify store leads](https://github.com/kristerkb-pixel/rowfeed-seo-mcp/blob/main/templates/dify/shopify-store-leads.yml): stores by niche and country, ranked for your offer (import the file in Dify Studio)
+- [Competitor backlinks to link prospects](https://github.com/kristerkb-pixel/rowfeed-seo-mcp/blob/main/templates/dify/backlink-prospects.yml) (import the file in Dify Studio)
+
 ## About
 
 Built and maintained by [Rowfeed](https://apify.com/rowfeed). Not affiliated with Google, Semrush or Ahrefs.
