@@ -105,7 +105,6 @@ Licensed data (DataForSEO's Google SERP, Amazon, Google Ads and ranking data) pl
 | [iimjobs Scraper](https://apify.com/rowfeed/iimjobs-jobs-scraper) | India management, MBA, finance and consulting jobs: company website, city, experience, salary (INR), skills, applicants | $1 / 1,000 jobs |
 | [Hirist Jobs Scraper](https://apify.com/rowfeed/hirist-jobs-scraper) | India tech jobs from hirist.tech: company website, city, experience, salary (INR), skills, applicants | $1 / 1,000 jobs |
 | [Apna Jobs Scraper](https://apify.com/rowfeed/apna-jobs-scraper) | apna.co jobs in any Indian city: monthly salary (INR), work mode, experience, job text, PIN code; closed jobs left out | $0.60 / 1,000 jobs |
-| [HelloWork Scraper](https://apify.com/rowfeed/hellowork-jobs-scraper) | HelloWork job offers in France: contract, salary (EUR), skills, experience, job text, postal code | $0.60 / 1,000 jobs |
 | [Gupy Vagas Scraper](https://apify.com/rowfeed/gupy-jobs-scraper) | Gupy vagas in Brazil: company, city, state, home office or hybrid, CLT/PJ/estágio, PcD, full job text | $1.50 / 1,000 jobs |
 | [Built In Jobs Scraper](https://apify.com/rowfeed/builtin-jobs-scraper) | Built In US tech and startup jobs: work mode, seniority, salary, skills, full job text | $0.60 / 1,000 jobs |
 | [France Travail Scraper](https://apify.com/rowfeed/francetravail-jobs-scraper) | France Travail (ex Pôle Emploi) jobs incl. APEC/Cadremploi partner offers: salary in EUR, contract, skills, ROME code, job text; any city, department or region | $0.69 / 1,000 jobs |
