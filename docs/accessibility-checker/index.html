@@ -50,7 +50,7 @@ a.bm{display:inline-block;margin:8px 0;padding:8px 16px;border:2px dashed var(--
 <table id="out" hidden><thead><tr><th>Impact</th><th>Problem</th><th>Elements</th><th>WCAG</th></tr></thead><tbody></tbody></table>
 <iframe id="sb" sandbox="allow-scripts" title="test frame" aria-hidden="true" tabindex="-1" style="position:absolute;left:-10000px;top:0;width:1024px;height:768px;border:0"></iframe>
 
-<div class="box"><strong>Need to audit a whole site or a client list?</strong> The <a href="https://apify.com/rowfeed/accessibility-checker">Accessibility Checker on Apify</a> loads every URL in a real Chrome browser (JavaScript content included) and returns one row per page: PASS, REVIEW or FAIL, a score, the five worst problems and every broken rule with the HTML, a CSS selector and the fix. WCAG 2.2, 2.1 or 2.0, desktop or mobile. Export to Excel, CSV or JSON. 0.02 USD per page, pages that block bots are free.</div>
+<div class="box"><strong>Need to audit a whole site or a client list?</strong> The <a href="https://apify.com/rowfeed/accessibility-checker">Accessibility Checker on Apify</a> loads every URL in a real Chrome browser (JavaScript content included) and returns one row per page: PASS, REVIEW or FAIL, a score, the five worst problems and every broken rule with the HTML, a CSS selector and the fix. WCAG 2.2, 2.1 or 2.0, desktop or mobile. Export to Excel, CSV or JSON. 0.02 USD per page plus 0.04 USD per run, pages that block bots are free.</div>
 
 <h2>Is an automated accessibility check enough?</h2>
 <p>No. Automated tests find roughly a third to half of WCAG problems, such as missing alt text, low contrast, empty buttons and form fields without labels. Keyboard use, reading order and whether alt text makes sense still need a person.</p>
@@ -82,8 +82,8 @@ $('go').onclick=()=>{const html=$('q').value.trim();if(!html){$('msg').textConte
   // drop scripts so the pasted page stays static; the frame is sandboxed with its own opaque origin
   const doc=new DOMParser().parseFromString(html,'text/html');doc.querySelectorAll('script').forEach(s=>s.remove());
   const tags=$('std').value.split(',');
-  const runner='<script src="'+AXE+'"><\/script><script>window.onload=()=>axe.run(document,{runOnly:{type:"tag",values:'+JSON.stringify(tags)+'}}).then(r=>parent.postMessage({axe:1,passes:r.passes.length,incomplete:r.incomplete.length,violations:r.violations.map(v=>({impact:v.impact||"minor",help:v.help,helpUrl:v.helpUrl,count:v.nodes.length,html:(v.nodes[0]||{}).html||"",wcag:v.tags.filter(t=>/^wcag\\d{3,}/.test(t)).map(t=>t.slice(4).split("").join(".")).join(", ")}))},"*")).catch(e=>parent.postMessage({axe:1,error:String(e)},"*"))<\/script>';
-  $('sb').srcdoc='<!doctype html>'+doc.documentElement.outerHTML.replace(/<\/body>/i,runner+'</body>');
+  const runner='<script src="'+AXE+'"><\/script><script>window.onload=()=>axe.run(document,{runOnly:{type:"tag",values:'+JSON.stringify(tags)+'}}).then(r=>parent.postMessage({axe:1,passes:r.passes.length,incomplete:r.incomplete.length,violations:r.violations.map(v=>({impact:v.impact||"minor",help:v.help,helpUrl:v.helpUrl,count:v.nodes.length,html:(v.nodes[0]||{}).html||"",wcag:v.tags.filter(t=>/^wcag\\d{3,}/.test(t)).map(t=>t.slice(4).replace(/^(.)(.)/,"$1.$2.")).join(", ")}))},"*")).catch(e=>parent.postMessage({axe:1,error:String(e)},"*"))<\/script>';
+  $('sb').srcdoc='<!doctype html>'+doc.documentElement.outerHTML.replace(/<\/body>/i,()=>runner+'</body>');
   $('go').disabled=true;$('msg').textContent='Testing...';$('out').hidden=true;
   timer=setTimeout(()=>{$('go').disabled=false;$('msg').textContent='No answer. Check your connection (the test engine loads from jsDelivr).'},20000)};
 </script>

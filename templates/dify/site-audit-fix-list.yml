@@ -1,6 +1,6 @@
 app:
   description: Crawls a website, checks every page for SEO problems (titles, meta descriptions, headings, thin content, missing alt text, broken links, noindex) and has AI turn the results into a prioritized
-    fix list with ready-to-paste title and meta rewrites. Crawling runs on the SEO Site Audit Actor on Apify (about $0.002 per page; works on the free Apify plan); built and sold by Rowfeed, the template
+    fix list with ready-to-paste title and meta rewrites. Crawling runs on the SEO Site Audit Actor on Apify (about $0.002 per page plus $0.0005 per extra link checked, so 30 pages with 200 links cost about $0.17; works on the free Apify plan); built and sold by Rowfeed, the template
     author.
   icon: 🩺
   icon_background: '#E0F2FE'
@@ -12,7 +12,7 @@ version: 0.3.0
 workflow:
   conversation_variables: []
   environment_variables:
-  - description: Your Apify API token (Apify Console > Settings > API & Integrations). The free Apify plan works; an audit costs about $0.002 per page.
+  - description: Your Apify API token (Apify Console > Settings > API & Integrations). The free Apify plan works. An audit costs about $0.002 per page plus $0.0005 per extra link checked, so 30 pages with 200 links cost about $0.17.
     id: 8e3f4a5b-3c4d-4e5f-9a01-2b3c4d5e6f03
     name: APIFY_TOKEN
     value: ''
@@ -163,7 +163,7 @@ workflow:
           max_read_timeout: 300
           max_write_timeout: 30
         retry_config:
-          retry_enabled: true
+          retry_enabled: false
           max_retries: 1
           retry_interval: 5000
     - id: code_out

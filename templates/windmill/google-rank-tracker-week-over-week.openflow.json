@@ -1,6 +1,6 @@
 {
   "summary": "Google rank tracker with week-over-week changes (Apify)",
-  "description": "Checks where your domain ranks in the Google top 100 for each keyword and shows the change since the previous run (up, down, entered, dropped out). Schedule it weekly. Data: Google SERP API Actor on Apify (pay per result, $0.03 per keyword for the top 100; needs any paid Apify plan). Disclosure: the Actor is built and sold by Rowfeed, the author of this flow.",
+  "description": "Checks where your domain ranks in the Google top 100 for each keyword and shows the change since the previous run (up, down, entered, dropped out). Schedule it weekly. Data: Google SERP API Actor on Apify (pay per result, $0.03 per keyword for the top 100; needs any paid Apify plan). One run spends at most $2, about 66 keywords; keywords beyond that are listed as not checked. Disclosure: the Actor is built and sold by Rowfeed, the author of this flow.",
   "value": {
     "modules": [
       {
@@ -40,7 +40,7 @@
         "value": {
           "type": "rawscript",
           "language": "bun",
-          "content": "import * as wmill from \"windmill-client\";\n\n// Compares this run with the previous run (stored in Windmill state) and builds a week-over-week rank report.\nexport async function main(rows: any[], domain: string) {\n  let prev: Record<string, number | null> = {};\n  try { prev = ((await wmill.getState()) ?? {}) as Record<string, number | null>; } catch { prev = {}; }\n  const now: Record<string, number | null> = {};\n  const errors = rows.filter((r) => r.error).map((r) => `${r.query ?? r.keyword}: ${r.errorMessage}`);\n  const report = rows.filter((r) => !r.error).map((r) => {\n    const pos: number | null = r.target_position ?? null;\n    now[r.query] = pos;\n    const before = prev[r.query];\n    let change = \"first check\";\n    if (before !== undefined) {\n      if (pos === null && before === null) change = \"still not in top 100\";\n      else if (pos === null) change = `dropped out (was ${before})`;\n      else if (before === null) change = \"entered the top 100\";\n      else if (before > pos) change = `up ${before - pos}`;\n      else if (before < pos) change = `down ${pos - before}`;\n      else change = \"no change\";\n    }\n    return { keyword: r.query, position: pos, previous: before ?? null, change, ranking_url: r.target_url ?? null };\n  });\n  try { await wmill.setState({ ...prev, ...now }); } catch { /* manual runs without state still return the report */ }\n  const lines = report.map((x) => `${x.keyword}: ${x.position ?? \"not in top 100\"} (${x.change})`);\n  return { domain, checked_at: new Date().toISOString(), summary: lines.join(\"\\n\"), report, errors };\n}\n",
+          "content": "import * as wmill from \"windmill-client\";\n\n// Compares this run with the previous run (stored in Windmill state) and builds a week-over-week rank report.\nexport async function main(rows: any[], domain: string, keywords: string[] = []) {\n  let prev: Record<string, number | null> = {};\n  try { prev = ((await wmill.getState()) ?? {}) as Record<string, number | null>; } catch { prev = {}; }\n  const now: Record<string, number | null> = {};\n  const errors = rows.filter((r) => r.error).map((r) => `${r.query ?? r.keyword}: ${r.errorMessage}`);\n  // The run stops at the cost limit in the first step ($2, about 66 keywords), so say which keywords got no answer.\n  const norm = (s: unknown) => String(s ?? \"\").trim().replace(/\\s+/g, \" \").toLowerCase();\n  const answered = new Set(rows.map((r) => norm(r.query ?? r.keyword)));\n  const missing = keywords.filter((k) => norm(k) && !answered.has(norm(k)));\n  if (missing.length) errors.push(`Not checked (${missing.length} of ${keywords.length}): ${missing.join(\", \")}. Raise maxTotalChargeUsd in the first step, $0.03 per keyword, or split the list.`);\n  const report = rows.filter((r) => !r.error).map((r) => {\n    const pos: number | null = r.target_position ?? null;\n    now[r.query] = pos;\n    const before = prev[r.query];\n    let change = \"first check\";\n    if (before !== undefined) {\n      if (pos === null && before === null) change = \"still not in top 100\";\n      else if (pos === null) change = `dropped out (was ${before})`;\n      else if (before === null) change = \"entered the top 100\";\n      else if (before > pos) change = `up ${before - pos}`;\n      else if (before < pos) change = `down ${pos - before}`;\n      else change = \"no change\";\n    }\n    return { keyword: r.query, position: pos, previous: before ?? null, change, ranking_url: r.target_url ?? null };\n  });\n  try { await wmill.setState({ ...prev, ...now }); } catch { /* manual runs without state still return the report */ }\n  const lines = report.map((x) => `${x.keyword}: ${x.position ?? \"not in top 100\"} (${x.change})`);\n  if (missing.length) lines.push(`${missing.length} keyword(s) were not checked, see errors.`);\n  return { domain, checked_at: new Date().toISOString(), summary: lines.join(\"\\n\"), report, errors };\n}\n",
           "input_transforms": {
             "rows": {
               "type": "javascript",
@@ -49,6 +49,10 @@
             "domain": {
               "type": "javascript",
               "expr": "flow_input.domain"
+            },
+            "keywords": {
+              "type": "javascript",
+              "expr": "flow_input.keywords"
             }
           }
         }

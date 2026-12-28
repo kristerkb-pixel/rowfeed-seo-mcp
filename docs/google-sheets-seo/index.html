@@ -19,7 +19,7 @@ table{width:100%;border-collapse:collapse;margin-top:12px;font-variant-numeric:t
 ol li{margin-bottom:6px}
 @media (prefers-color-scheme:dark){button{color:#0f161c}}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "The script is free. Each run is billed to your own Apify account at the Actor's price: search volume is $0.04 per list of up to 100 keywords plus $0.003 per keyword with data; Domain Authority is $0.13 per batch plus $0.002 per domain. The free Apify plan includes monthly credit."}}, {"@type": "Question", "name": "Is my token safe?", "acceptedAnswer": {"@type": "Answer", "text": "The token is stored in your own Google account's user properties, not in the sheet, so people you share the sheet with cannot see it. The script only talks to api.apify.com."}}, {"@type": "Question", "name": "Does it recalculate and charge me every time I open the sheet?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is a menu command, not a formula. It runs only when you click it and writes plain values into the sheet."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "The script is free. Each run is billed to your own Apify account at the Actor's price: search volume is $0.04 for up to 100 keywords or $0.16 for 101 to 1,000, plus $0.003 per keyword with data; Domain Authority is $0.13 per batch of up to 500 plus $0.002 per domain. The free Apify plan covers 500 keywords a month (5 runs of up to 100) and one run of up to 100 domains a month."}}, {"@type": "Question", "name": "Is my token safe?", "acceptedAnswer": {"@type": "Answer", "text": "The token is stored in your own Google account's user properties, not in the sheet, so people you share the sheet with cannot see it. The script only talks to api.apify.com."}}, {"@type": "Question", "name": "Does it recalculate and charge me every time I open the sheet?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is a menu command, not a formula. It runs only when you click it and writes plain values into the sheet."}}]}</script>
 </head>
 <body>
 <main>
@@ -39,12 +39,12 @@ ol li{margin-bottom:6px}
 <p><button id="cp">Copy script</button><span id="msg" role="status" aria-live="polite"></span> <a href="rowfeed-seo.gs" download>Download rowfeed-seo.gs</a></p>
 <pre id="code">Loading...</pre>
 <div class="box"><strong>Menu commands</strong><br>
-Search volume + CPC for selected keywords: <a href="https://apify.com/rowfeed/keyword-search-volume">Keyword Search Volume</a>, $0.04 per list of up to 100 keywords plus $0.003 per keyword with data (100 keywords about $0.34).<br>
-Search volume + CPC + difficulty: the same plus keyword difficulty and search intent (2 extra lookups per 100 keywords).<br>
+Search volume + CPC for selected keywords: <a href="https://apify.com/rowfeed/keyword-search-volume">Keyword Search Volume</a>, $0.04 for up to 100 keywords or $0.16 for 101 to 1,000, plus $0.003 per keyword with data (100 keywords about $0.34, 1,000 about $3.16).<br>
+Search volume + CPC + difficulty: the same plus keyword difficulty and search intent. Both are included for up to 350 keywords in a country; longer lists cost $0.08 more per 100 keywords.<br>
 Domain Authority (DA/PA): <a href="https://apify.com/rowfeed/da-pa-checker">DA PA Checker</a>, $0.13 per batch of up to 500 plus $0.002 per domain (100 domains about $0.33).<br>
 Set country and language: any Google Ads country, for example United Kingdom / English or Germany / German.</div>
 <h2>What does it cost?</h2>
-<p>The script is free. Each run is billed to your own Apify account at the prices above. The free Apify plan includes monthly credit, enough to try it on a real list.</p>
+<p>The script is free. Each run is billed to your own Apify account at the prices above. The free Apify plan covers 500 keywords a month (5 runs of up to 100) and one run of up to 100 domains a month.</p>
 <h2>Is my token safe?</h2>
 <p>The token is stored in your own Google account's user properties, not in the sheet, so people you share the sheet with cannot see it. The script only talks to api.apify.com, and you can read every line of it above.</p>
 <h2>Does it recalculate and charge me every time I open the sheet?</h2>

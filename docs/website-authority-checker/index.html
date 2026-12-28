@@ -45,7 +45,8 @@ const T=new Uint32Array(256).map((_,n)=>{let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB
 const crc=s=>{let c=~0;for(const b of new TextEncoder().encode(s))c=T[(c^b)&255]^(c>>>8);return (~c)>>>0};
 const host=t=>{t=t.trim().toLowerCase();if(!t||/\s/.test(t))return null;if(t.includes('@')&&!t.includes('/'))t=t.split('@').pop();
   try{const h=new URL(/^[a-z][a-z0-9+.-]*:\/\//.test(t)?t:'http://'+t).hostname.replace(/^www\./,'').replace(/\.$/,'');return /^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(h)?h:null}catch{return null}};
-const cands=h=>{const p=h.split('.');return p.slice(0,-1).map((_,i)=>p.slice(i).join('.'))};
+const SUFFIX=/^((co|com|net|org|gov|edu|ac|mil|nom|sch|gob|gouv)\.[a-z]{2}|(or|ne|go)\.(jp|kr|id|th|ke|tz|ug|cr|at)|(me|ltd|plc|nhs|police)\.uk|(asn|id)\.au|(geek|gen|govt|school|kiwi|maori|iwi)\.nz|(web|law|school)\.za|(firm|gen|ind|res)\.in|(web|biz|my|desa)\.id|(in|mi)\.th|(re|pe)\.kr|(gen|bel|biz|info|web)\.tr|(ad|ed|gr|lg)\.jp)$/; // country registries such as co.uk: never a site's own domain, unless it was typed itself (gov.uk)
+const cands=h=>{const p=h.split('.');return p.slice(0,-1).map((_,i)=>p.slice(i).join('.')).filter(d=>d===h||!SUFFIX.test(d))};
 const cache={};
 async function shard(i){if(!cache[i])cache[i]=fetch(STORE+'s'+String(i).padStart(4,'0')).then(async r=>{if(r.status===404)return '';if(!r.ok)throw new Error('HTTP '+r.status);
   return '\n'+await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).text()});return cache[i]}

@@ -1,5 +1,5 @@
 app:
-  description: Turns bank statement, invoice or report PDFs into clean tables (plus an Excel download) and has AI check them for balance errors, duplicate lines and unusual amounts. Data extraction runs on the PDF Table Extractor Actor on Apify (pay per page with tables; works on the free Apify plan); built and sold by Rowfeed, the template author.
+  description: Turns bank statement, invoice or report PDFs into clean tables (plus an Excel download) and has AI check them for balance errors, duplicate lines and unusual amounts. Data extraction runs on the PDF Table Extractor Actor on Apify (pay per page with tables; works on the free Apify plan after one approval in Apify Console, see the APIFY_TOKEN description); built and sold by Rowfeed, the template author.
   icon: "\U0001F9FE"
   icon_background: '#FFEAD5'
   mode: workflow
@@ -10,7 +10,7 @@ version: 0.3.0
 workflow:
   conversation_variables: []
   environment_variables:
-  - description: Your Apify API token (Apify Console > Settings > API & Integrations). The free Apify plan works; you pay about $0.003 per PDF page with tables.
+  - description: Your Apify API token (Apify Console > Settings > API & Integrations). Before the first run, open apify.com/rowfeed/pdf-table-extractor, click Try for free, start it once in Apify Console and approve the permissions it asks for. Until then Apify refuses the call from Dify. The free Apify plan is enough; you pay about $0.003 per PDF page with tables.
     id: 7d2e3f4a-2b3c-4d5e-8f90-1a2b3c4d5e02
     name: APIFY_TOKEN
     value: ''
@@ -118,7 +118,7 @@ workflow:
           max_read_timeout: 300
           max_write_timeout: 30
         retry_config:
-          retry_enabled: true
+          retry_enabled: false
           max_retries: 1
           retry_interval: 5000
     - id: code_out

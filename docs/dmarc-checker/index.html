@@ -20,7 +20,7 @@ table{width:100%;border-collapse:collapse;margin-top:24px;font-variant-numeric:t
 @media (prefers-color-scheme:dark){button{color:#0f161c}.bad,.critical,.serious{color:#ff8a80}.warn,.moderate{color:#ffb74d}.ok{color:#7ee787}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Free DMARC & SPF Checker", "url": "https://kristerkb-pixel.github.io/rowfeed-seo-mcp/dmarc-checker/", "description": "Free DMARC and SPF checker: see the DMARC policy, SPF record and MX records of up to 5 domains at once, with plain-English issues.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What DMARC policy should I use?", "acceptedAnswer": {"@type": "Answer", "text": "Start with p=none and a rua address to collect reports, then move to quarantine and finally reject once all your real senders pass. Gmail and Yahoo require at least p=none for bulk senders since 2024."}}, {"@type": "Question", "name": "What does ~all and -all mean in SPF?", "acceptedAnswer": {"@type": "Answer", "text": "-all tells receivers to reject mail from servers not in the list. ~all marks it as suspicious. +all allows anyone and should never be used."}}, {"@type": "Question", "name": "Why does a subdomain show the parent policy?", "acceptedAnswer": {"@type": "Answer", "text": "DMARC is inherited: if a subdomain has no record of its own, receivers use the policy of the main domain. This simple page checks the exact name you enter; the Apify app also follows inheritance."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What DMARC policy should I use?", "acceptedAnswer": {"@type": "Answer", "text": "Start with p=none and a rua address to collect reports, then move to quarantine and finally reject once all your real senders pass. Gmail and Yahoo require at least p=none for bulk senders since 2024."}}, {"@type": "Question", "name": "What does ~all and -all mean in SPF?", "acceptedAnswer": {"@type": "Answer", "text": "-all tells receivers to reject mail from servers not in the list. ~all marks it as suspicious. +all allows anyone and should never be used."}}, {"@type": "Question", "name": "Why does a subdomain show the parent policy?", "acceptedAnswer": {"@type": "Answer", "text": "DMARC is inherited: if a subdomain has no record of its own, receivers use the policy of the main domain. This page then shows the policy it inherits and which domain it comes from."}}]}</script>
 </head>
 <body>
 <main>
@@ -39,7 +39,7 @@ name@example.com</textarea>
 <h2>What does ~all and -all mean in SPF?</h2>
 <p>-all tells receivers to reject mail from servers not in the list. ~all marks it as suspicious. +all allows anyone and should never be used.</p>
 <h2>Why does a subdomain show the parent policy?</h2>
-<p>DMARC is inherited: if a subdomain has no record of its own, receivers use the policy of the main domain. This simple page checks the exact name you enter; the Apify app also follows inheritance.</p>
+<p>DMARC is inherited: if a subdomain has no record of its own, receivers use the policy of the main domain. This page then shows the policy it inherits and which domain it comes from.</p>
 <nav style="margin-top:40px;font-size:.9rem">More free tools: <a href="https://kristerkb-pixel.github.io/rowfeed-seo-mcp/website-authority-checker/">Free Website Authority Checker</a> · <a href="https://kristerkb-pixel.github.io/rowfeed-seo-mcp/domain-rating-checker/">Free Domain Rating Checker Alternative</a> · <a href="https://kristerkb-pixel.github.io/rowfeed-seo-mcp/bulk-da-checker/">Free Bulk DA Checker</a> · <a href="https://kristerkb-pixel.github.io/rowfeed-seo-mcp/top-websites/">Top 100 Most Authoritative Websites</a> · <a href="https://kristerkb-pixel.github.io/rowfeed-seo-mcp/domain-age-checker/">Free Domain Age Checker</a> · <a href="https://kristerkb-pixel.github.io/rowfeed-seo-mcp/subdomain-finder/">Free Subdomain Finder</a> · <a href="https://kristerkb-pixel.github.io/rowfeed-seo-mcp/dmarc-checker/">Free DMARC & SPF Checker</a> · <a href="https://kristerkb-pixel.github.io/rowfeed-seo-mcp/domain-availability-checker/">Free Bulk Domain Availability Checker</a> · <a href="https://kristerkb-pixel.github.io/rowfeed-seo-mcp/accessibility-checker/">Free Accessibility Checker</a> · <a href="https://kristerkb-pixel.github.io/rowfeed-seo-mcp/long-tail-keyword-generator/">Free Long Tail Keyword Generator</a></nav>
 </main>
 <script>
@@ -49,21 +49,26 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const $=id=>document.getElementById(id);
 async function txt(n,t){const r=await fetch('https://dns.google/resolve?name='+encodeURIComponent(n)+'&type='+t);const j=await r.json();
   return (j.Answer||[]).filter(a=>a.type===(t==='TXT'?16:15)).map(a=>a.data.replace(/^"|"$/g,'').replace(/" "/g,''))}
-function check(dm,spf,mx){const notes=[];let d='missing',s='missing',dc='bad',sc='bad';
+function check(dm,spf,mx,parent){mx=mx.filter(m=>!/^\d+\s+\.$/.test(m)); // '0 .' means: takes no mail
+  const notes=[];let d='missing',s='missing',dc='bad',sc='bad';
   if(dm.length){const p=(dm[0].match(/;\s*p=(\w+)/i)||[])[1]||'?';d='p='+p.toLowerCase();dc=p==='reject'?'ok':p==='quarantine'?'ok':'warn';
-    if(p==='none')notes.push('DMARC only monitors (p=none).');if(!/rua=/i.test(dm[0]))notes.push('No rua report address.')}else notes.push('No DMARC record: anyone can spoof this domain.');
+    if(p==='none')notes.push('DMARC only monitors (p=none).');if(!/rua=/i.test(dm[0]))notes.push('No rua report address.')}else if(parent){d='from '+parent.name+': '+parent.p;dc=parent.p==='p=none'?'warn':'ok';notes.push('No own DMARC record. The policy of '+parent.name+' applies.')}
+  else notes.push('No DMARC record: anyone can spoof this domain.');
   if(spf.length>1){s='2 records';notes.push('More than one SPF record is invalid.')}
-  else if(spf.length){const m=(spf[0].match(/[-~?+]all/)||['no all'])[0];s=m;sc=m==='-all'||m==='~all'?'ok':'bad';if(m==='+all')notes.push('+all lets anyone send as you.');if(m==='?all'||m==='no all')notes.push('SPF does not end with -all or ~all.')}
+  else if(spf.length){const red=(spf[0].match(/\sredirect=(\S+)/i)||[])[1],m=(spf[0].match(/\s([-~?+]?all)(\s|$)/i)||[])[1]?.toLowerCase()||(red?'redirect':'no all');s=m;sc=m==='-all'||m==='~all'||m==='redirect'?'ok':'bad';if(m==='redirect')notes.push('SPF uses the record of '+red+'.');if(m==='+all'||m==='all')notes.push('+all lets anyone send as you.');if(m==='?all'||m==='no all')notes.push('SPF does not end with -all or ~all.')}
   else notes.push(mx.length?'No SPF record.':'No SPF record (fine if the domain sends no mail: then use v=spf1 -all).');
   if(!mx.length)notes.push('No MX: the domain does not receive mail.');
   return {d,dc,s,sc,mx:mx.length?mx.length+' server'+(mx.length>1?'s':''):'none',notes:notes.join(' ')||'Looks good.'}}
+// DMARC of the nearest parent domain with a record, down to two labels; sp= is the policy it sets for subdomains
+async function inherited(h){const p=h.split('.');for(let i=1;i<p.length-1;i++){const n=p.slice(i).join('.'),r=(await txt('_dmarc.'+n,'TXT')).find(x=>/^v=DMARC1/i.test(x));
+  if(r)return {name:n,p:'p='+((r.match(/;\s*sp=(\w+)/i)||r.match(/;\s*p=(\w+)/i)||[])[1]||'none').toLowerCase()}}return null}
 $('go').onclick=async()=>{const btn=$('go'),msg=$('msg'),tb=document.querySelector('#out tbody');
   const lines=$('q').value.split(/[\n,]+/).map(s=>s.trim()).filter(Boolean);
   const hs=[...new Set(lines.map(host).filter(Boolean))].slice(0,5);
   if(!hs.length){msg.textContent='Enter at least one domain or email address.';return}
   btn.disabled=true;msg.textContent='Checking...';tb.innerHTML='';
   for(const h of hs){let row;try{const [dm,tx,mx]=await Promise.all([txt('_dmarc.'+h,'TXT'),txt(h,'TXT'),txt(h,'MX')]);
-      const r=check(dm.filter(x=>/^v=DMARC1/i.test(x)),tx.filter(x=>/^v=spf1/i.test(x)),mx);
+      const own=dm.filter(x=>/^v=DMARC1/i.test(x)),r=check(own,tx.filter(x=>/^v=spf1/i.test(x)),mx,own.length?null:await inherited(h));
       row='<td>'+esc(h)+'</td><td class="'+r.dc+'">'+esc(r.d)+'</td><td class="'+r.sc+'">'+esc(r.s)+'</td><td>'+esc(r.mx)+'</td><td>'+esc(r.notes)+'</td>'}
     catch(e){row='<td>'+esc(h)+'</td><td colspan="4">DNS did not answer, try again.</td>'}
     const tr=document.createElement('tr');tr.innerHTML=row;tb.appendChild(tr)}

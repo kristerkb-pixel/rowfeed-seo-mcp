@@ -2,7 +2,7 @@
  * Rowfeed SEO for Google Sheets
  * Search volume, CPC, competition, keyword difficulty and Domain Authority right in your sheet.
  * Setup: Extensions > Apps Script, paste this file, save, reload the sheet. A "Rowfeed SEO" menu appears.
- * Data comes from Rowfeed Actors on Apify and is billed to your own Apify account (free plan includes monthly credit).
+ * Data comes from Rowfeed Actors on Apify and is billed to your own Apify account (the free plan covers 500 keywords and 100 domains a month).
  * Source and help: https://kristerkb-pixel.github.io/rowfeed-seo-mcp/google-sheets-seo/
  */
 var ROWFEED_API = 'https://api.apify.com/v2/acts/';
@@ -82,15 +82,16 @@ function rowfeedDaPa() {
   if (!sel) return;
   var items = rowfeedRun_('rowfeed~da-pa-checker', { targets: sel.unique });
   if (!items) return;
-  var by = {};
+  var by = {}, err = '';
   items.forEach(function (it) {
+    if (!it.domain && (it.errorMessage || it.error)) err = it.errorMessage || it.error;
     [it.domain, it.page].forEach(function (k) { if (k) by[rowfeedHost_(k)] = it; });
   });
   var head = ['Domain Authority', 'Page Authority', 'Spam score'];
   var rows = sel.values.map(function (v) {
     if (!String(v).trim()) return ['', '', ''];
     var it = by[rowfeedHost_(v)];
-    if (!it) return ['no result', '', ''];
+    if (!it) return [err ? 'no result: ' + err : 'no result', '', ''];
     return [it.domain_authority, it.page_authority, it.spam_score].map(function (x) { return x === null || x === undefined ? '' : x; });
   });
   rowfeedWrite_(sel, head, rows);
