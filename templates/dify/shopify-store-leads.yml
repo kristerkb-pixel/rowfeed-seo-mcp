@@ -2,7 +2,7 @@ app:
   description: Lists Shopify stores that match a niche and a country, with domain, title, strength, company email where one is published, and the other technology they use. AI ranks them for fit with your
     offer and writes an opening line for each. For agencies, app makers and suppliers who sell to online stores. Uses the Shopify Store List Actor on Apify ($0.005 per store plus $0.02 per run), built and
     sold by Rowfeed, the template author.
-  icon: 🛍
+  icon: 🛒
   icon_background: '#E4F7EA'
   mode: workflow
   name: Shopify Store Leads by Niche and Country + AI Opening Lines

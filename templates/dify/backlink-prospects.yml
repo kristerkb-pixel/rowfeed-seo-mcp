@@ -1,7 +1,6 @@
 app:
   description: Pulls the strongest sites that link to a competitor, one link per site, and has AI sort them into prospects you could realistically get a link from, with a pitch idea for each, and links
-    to ignore. For SEO specialists, agencies and founders doing link building. Uses the Backlink Checker Actor on Apify ($0.003 per link plus $0.04 per lookup from 31 December 2026), built and sold by Rowfeed,
-    the template author.
+    to ignore. For SEO specialists, agencies and founders doing link building. Uses the Backlink Checker Actor on Apify ($0.003 per link plus $0.04 per lookup), built and sold by Rowfeed, the template author.
   icon: 🔗
   icon_background: '#E0F2FE'
   mode: workflow

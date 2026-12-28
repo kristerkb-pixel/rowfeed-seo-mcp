@@ -1,0 +1,358 @@
+{
+  "name": "Report new dofollow backlinks every week with Apify and Google Sheets",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "### How it works\nFor site owners and SEO agencies who want to see which new links a site got, their own or a competitor's. Every Monday the workflow asks for dofollow backlinks that were first seen in the last week. The Actor opens the linking pages and leaves out links that are gone. The workflow adds the links to one Google Sheets tab and one summary row to another, so a week without new links is also recorded.\n\n`days_back` matches the weekly schedule. If you run it by hand in between, some links are added twice.\n\n### Setup\n1. Install the verified community node **@apify/n8n-nodes-apify** (this workflow uses node version 2): open the nodes panel, search for Apify and click Install. On self-hosted n8n you can also use Settings > Community nodes ([guide](https://docs.n8n.io/integrations/community-nodes/installation/)).\n2. Connect your **Apify** and **Google Sheets** credentials. The free Apify plan covers one site a month with up to 100 links, so a weekly report needs a paid plan. 100 links cost about $0.34, and fewer links cost less.\n3. Make a Google Sheet with two empty tabs named `New backlinks` and `Weekly summary`.\n4. Open **Configure** and set the domain, limits and the link to your sheet.\n5. Click Execute workflow to test it, check both tabs, and activate the workflow.\n\n### Customization\nFor a monthly report, change the schedule and set `days_back` to 31. Raise `min_domain_rank` (0 to 1,000) to skip weak sites.\n\nThe Apify Actor is built and sold by rowfeed, the author of this template.",
+        "width": 560,
+        "height": 680,
+        "color": 1
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "name": "Note 0f59",
+      "id": "677c34e3-3f45-4365-80ad-18782fc675e8",
+      "position": [
+        -660,
+        -260
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Choose site and limits\nEverything you need to change is in Configure.",
+        "width": 460,
+        "height": 450,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "name": "Note 27c7",
+      "id": "822d5169-6dac-440e-9abb-8be058947482",
+      "position": [
+        -60,
+        -180
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Get new backlinks\nOne link per linking domain. If Apify returns an error, the workflow stops here and nothing is saved.",
+        "width": 260,
+        "height": 450,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "name": "Note 9617",
+      "id": "f4335dc0-7eb1-460f-a59f-39526ec7a678",
+      "position": [
+        420,
+        -180
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Prepare the report\nMakes one row per link and one summary row for the week. Links to pages that no longer work are left out.",
+        "width": 420,
+        "height": 450,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "name": "Note 2bb0",
+      "id": "83d3021f-13c2-4726-9bcb-900b8a94b3c8",
+      "position": [
+        700,
+        -180
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Save to Google Sheets\nNew rows are added below the old ones.",
+        "width": 280,
+        "height": 450,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "name": "Note 0940",
+      "id": "13cfe1f4-f901-46f3-b92c-070c2d121965",
+      "position": [
+        1140,
+        -180
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "name": "Every Monday 08:00",
+      "id": "7dde1996-6b50-484b-989a-74d11fc8463f",
+      "position": [
+        0,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "53a7fe18-ceb0-4105-b1e7-e3b1fc8512b2",
+              "name": "domain",
+              "value": "notion.so",
+              "type": "string"
+            },
+            {
+              "id": "4662dda1-eb80-436c-87b9-d8eed4893bc5",
+              "name": "max_backlinks",
+              "value": 100,
+              "type": "number"
+            },
+            {
+              "id": "4a3e566e-d534-4c2f-b1f8-88b84bb63bb6",
+              "name": "days_back",
+              "value": 7,
+              "type": "number"
+            },
+            {
+              "id": "dd185b6d-fe62-42aa-8393-03d467540e3f",
+              "name": "min_domain_rank",
+              "value": 0,
+              "type": "number"
+            },
+            {
+              "id": "97e5bf86-e164-4a34-bf88-37cdc4d5bb96",
+              "name": "sheet_url",
+              "value": "https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID/edit",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "name": "Configure",
+      "id": "4d8dfe21-44b1-4e62-9bd1-b8f1567e8b85",
+      "position": [
+        220,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "Run actor and get dataset",
+        "actorId": {
+          "__rl": true,
+          "value": "https://console.apify.com/actors/Hd5qaBVN4ydJS8Zbt",
+          "mode": "url"
+        },
+        "customBody": "={{ JSON.stringify({ targets: [$json.domain], mode: 'one_per_domain', maxBacklinks: $json.max_backlinks, dofollowOnly: true, firstSeenDays: $json.days_back, minDomainRank: $json.min_domain_rank }) }}",
+        "authentication": "apifyOAuth2Api"
+      },
+      "type": "@apify/n8n-nodes-apify.apify",
+      "typeVersion": 2,
+      "name": "Get new backlinks",
+      "id": "e73d5b56-a32b-46c7-9cdf-93b8332ab2c9",
+      "position": [
+        500,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const rows = $input.all().map(i => i.json);\nconst errors = rows.filter(r => r.error);\n// Stop with the Actor's own message when nothing came back, for example when the free plan is used up.\nif (errors.length && errors.length === rows.length) throw new Error(errors[0].errorMessage || errors[0].error);\nconst cfg = $('Configure').first().json;\nconst links = rows.filter(b => b.url_from && !b.is_broken).map(b => ({\n  target: b.target, linking_page: b.url_from, linking_domain: b.domain_from, links_to: b.url_to, anchor: b.anchor,\n  domain_rank: b.domain_from_rank, spam_score: b.spam_score, first_seen: b.first_seen, checked_at: b.checked_at }));\nconst summary = { report_date: new Date().toISOString().slice(0, 10), domain: cfg.domain, days_back: cfg.days_back,\n  new_dofollow_links: links.length, strongest_linking_domain: links.length ? links[0].linking_domain : '' };\nreturn [{ json: { summary, links } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "name": "Prepare weekly report",
+      "id": "a2349e63-c19b-4062-8e7b-cf6296b97bc1",
+      "position": [
+        760,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "links",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "name": "Split new links",
+      "id": "8d6b1f6f-310f-4fcd-a599-8055c0183017",
+      "position": [
+        960,
+        -50
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ $json.summary }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "name": "Weekly summary row",
+      "id": "670f8d28-341d-4953-aec2-f53ab09c124a",
+      "position": [
+        960,
+        110
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $('Configure').first().json.sheet_url }}",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "New backlinks",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "name": "Save new backlinks",
+      "id": "f6d19f6c-92eb-4d8c-a7ff-132b9b518d3a",
+      "position": [
+        1220,
+        -50
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $('Configure').first().json.sheet_url }}",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Weekly summary",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "name": "Save weekly summary",
+      "id": "d47924e1-1f67-40ef-80a8-b1b53c9d493f",
+      "position": [
+        1220,
+        110
+      ]
+    }
+  ],
+  "connections": {
+    "Every Monday 08:00": {
+      "main": [
+        [
+          {
+            "node": "Configure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Configure": {
+      "main": [
+        [
+          {
+            "node": "Get new backlinks",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get new backlinks": {
+      "main": [
+        [
+          {
+            "node": "Prepare weekly report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare weekly report": {
+      "main": [
+        [
+          {
+            "node": "Split new links",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Weekly summary row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split new links": {
+      "main": [
+        [
+          {
+            "node": "Save new backlinks",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Weekly summary row": {
+      "main": [
+        [
+          {
+            "node": "Save weekly summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

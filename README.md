@@ -174,6 +174,14 @@ Ready-made workflows that run a Rowfeed Actor and let an AI model work on the re
 - [Shopify store leads](https://github.com/kristerkb-pixel/rowfeed-seo-mcp/blob/main/templates/dify/shopify-store-leads.yml): stores by niche and country, ranked for your offer (import the file in Dify Studio)
 - [Competitor backlinks to link prospects](https://github.com/kristerkb-pixel/rowfeed-seo-mcp/blob/main/templates/dify/backlink-prospects.yml) (import the file in Dify Studio)
 
+## n8n templates
+
+Import the file in n8n, connect Apify and Google Sheets, and change the values in the Configure node.
+
+- [Low-competition keywords](https://github.com/kristerkb-pixel/rowfeed-seo-mcp/blob/main/templates/n8n/keyword-opportunities.json): search volume for your list, sorted into opportunities and rejected keywords
+- [Link prospects](https://github.com/kristerkb-pixel/rowfeed-seo-mcp/blob/main/templates/n8n/link-prospect-qualifier.json): authority and spam score for each site, sorted into tiers
+- [Weekly new backlinks](https://github.com/kristerkb-pixel/rowfeed-seo-mcp/blob/main/templates/n8n/weekly-new-backlinks.json): new dofollow links to a site every Monday
+
 ## About
 
 Built and maintained by [Rowfeed](https://apify.com/rowfeed). Not affiliated with Google, Semrush or Ahrefs.

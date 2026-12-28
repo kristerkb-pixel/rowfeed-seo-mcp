@@ -1,0 +1,342 @@
+{
+  "name": "Qualify link-building prospects by Domain Authority and spam score with Apify and Google Sheets",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "### How it works\nFor SEO agencies and link builders who get lists of sites offering guest posts or links and need to sort out the weak and risky ones. When you start it, the workflow checks Domain Authority, Page Authority, spam score and the number of linking domains for every site. It puts each site in tier A, B or C, and moves sites with a high spam score to a separate tab with the reason. The scores are on a Moz-style 0 to 100 scale but are not Moz's own numbers.\n\nEach run adds new rows, so running the same list twice gives you the rows twice.\n\n### Setup\n1. Install the verified community node **@apify/n8n-nodes-apify** (this workflow uses node version 2): open the nodes panel, search for Apify and click Install. On self-hosted n8n you can also use Settings > Community nodes ([guide](https://docs.n8n.io/integrations/community-nodes/installation/)).\n2. Connect your **Apify** and **Google Sheets** credentials. The free Apify plan covers one run a month with up to 100 sites, without linking domains. On a paid plan, 100 sites cost about $0.33.\n3. Make a Google Sheet with two empty tabs named `Qualified` and `Rejected`.\n4. Open **Configure** and set your sites, tier limits, highest spam score and the link to your sheet.\n5. Click Execute workflow and check both tabs.\n\n### Customization\nChange the tier limits to match what you pay for links. Give page addresses instead of domains to also get Page Authority.\n\nThe Apify Actor is built and sold by rowfeed, the author of this template.",
+        "width": 560,
+        "height": 660,
+        "color": 1
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "name": "Note 8404",
+      "id": "885a8f5f-b4c4-41da-b22a-f3537e20ad4e",
+      "position": [
+        -660,
+        -260
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Choose sites and limits\nEverything you need to change is in Configure.",
+        "width": 460,
+        "height": 450,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "name": "Note 1978",
+      "id": "98ec8c93-ba1a-4406-8bd5-bf09947e4daa",
+      "position": [
+        -60,
+        -180
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Check authority\nOne request for the whole list. If Apify returns an error, the workflow stops here and nothing is saved.",
+        "width": 260,
+        "height": 450,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "name": "Note eb26",
+      "id": "4a0672cc-4a80-4650-b06d-86f02856d95c",
+      "position": [
+        420,
+        -180
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Tier and filter\nSites above your spam limit, or without data, are rejected with a reason. The rest get tier A, B or C by Domain Authority.",
+        "width": 420,
+        "height": 450,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "name": "Note b53f",
+      "id": "b8fa8ae2-9854-42a4-8414-4ac6827adefe",
+      "position": [
+        700,
+        -180
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Save to Google Sheets\nStrongest sites first.",
+        "width": 280,
+        "height": 450,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "name": "Note 84d6",
+      "id": "326373ea-3696-46ca-9b84-6b154725bf70",
+      "position": [
+        1140,
+        -180
+      ]
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "name": "Start",
+      "id": "723c60ce-de5f-433d-a907-df94fe96c683",
+      "position": [
+        0,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b90fe46f-aede-4be5-8c79-66aa8eca8e22",
+              "name": "prospects",
+              "value": "[\"apify.com\", \"bbc.co.uk\", \"wikipedia.org\"]",
+              "type": "array"
+            },
+            {
+              "id": "3b7d01c7-26ba-4103-8722-e0a11ed3263e",
+              "name": "tier_a_min_da",
+              "value": 50,
+              "type": "number"
+            },
+            {
+              "id": "21028f98-8deb-4c9d-a34c-9f865242c3c9",
+              "name": "tier_b_min_da",
+              "value": 30,
+              "type": "number"
+            },
+            {
+              "id": "1433327e-aed1-4fe2-b3d3-8e2269554c85",
+              "name": "max_spam_score",
+              "value": 30,
+              "type": "number"
+            },
+            {
+              "id": "ad3adb60-5c97-4fc9-a71d-d400adaf4f73",
+              "name": "sheet_url",
+              "value": "https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID/edit",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "name": "Configure",
+      "id": "0b68f543-0f03-4503-a01d-d11ea83f03f8",
+      "position": [
+        220,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "Run actor and get dataset",
+        "actorId": {
+          "__rl": true,
+          "value": "https://console.apify.com/actors/crIhOIx9YNsfmcaae",
+          "mode": "url"
+        },
+        "customBody": "={{ JSON.stringify({ targets: $json.prospects, referringDomains: true }) }}",
+        "authentication": "apifyOAuth2Api"
+      },
+      "type": "@apify/n8n-nodes-apify.apify",
+      "typeVersion": 2,
+      "name": "Check DA, PA and spam score",
+      "id": "8a5c84d9-48f4-4f9f-b964-5b2a402334cd",
+      "position": [
+        500,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const rows = $input.all().map(i => i.json);\nconst errors = rows.filter(r => r.error);\n// Stop with the Actor's own message when nothing came back, for example when the free plan is used up.\nif (errors.length && errors.length === rows.length) throw new Error(errors[0].errorMessage || errors[0].error);\nconst cfg = $('Configure').first().json;\nreturn rows.map(d => {\n  const da = Number(d.domain_authority) || 0, spam = Number(d.spam_score) || 0;\n  let reason = '';\n  if (d.error) reason = d.errorMessage || d.error;\n  else if (d.domain_authority == null) reason = 'no authority data';\n  else if (spam > cfg.max_spam_score) reason = 'spam score ' + spam + ' is above ' + cfg.max_spam_score;\n  const tier = reason ? '-' : da >= cfg.tier_a_min_da ? 'A' : da >= cfg.tier_b_min_da ? 'B' : 'C';\n  return { json: {\n    target: d.page || d.domain, domain: d.domain, domain_authority: d.domain_authority ?? null, page_authority: d.page_authority ?? null,\n    spam_score: d.spam_score ?? null, referring_domains: d.referring_domains ?? null, tier, qualified: reason === '',\n    reason, checked_at: d.checked_at ?? null } };\n}).sort((a, b) => (Number(b.json.domain_authority) || 0) - (Number(a.json.domain_authority) || 0));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "name": "Assign tier and flag spam",
+      "id": "e900dc76-712c-49a6-941f-92226253a3c0",
+      "position": [
+        760,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "872bb1f1-1bb9-444e-8b6b-7dbab269ed8a",
+              "leftValue": "={{ $json.qualified }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "name": "Qualified?",
+      "id": "b04a3861-ce7a-4703-80db-88f2a5bae95b",
+      "position": [
+        960,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $('Configure').first().json.sheet_url }}",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Qualified",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "name": "Save qualified prospects",
+      "id": "a68d901c-382c-4fd6-9aa2-2f82d79c5b86",
+      "position": [
+        1220,
+        -50
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $('Configure').first().json.sheet_url }}",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Rejected",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "name": "Save rejected prospects",
+      "id": "eb13340f-b955-4c12-b9f5-5fb99899707d",
+      "position": [
+        1220,
+        110
+      ]
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Configure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Configure": {
+      "main": [
+        [
+          {
+            "node": "Check DA, PA and spam score",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check DA, PA and spam score": {
+      "main": [
+        [
+          {
+            "node": "Assign tier and flag spam",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Assign tier and flag spam": {
+      "main": [
+        [
+          {
+            "node": "Qualified?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Qualified?": {
+      "main": [
+        [
+          {
+            "node": "Save qualified prospects",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Save rejected prospects",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

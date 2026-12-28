@@ -1,0 +1,348 @@
+{
+  "name": "Find low-competition keyword opportunities with Apify and Google Sheets",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "### How it works\nFor SEO specialists and content teams who have a list of keyword ideas and need to know which ones to write about. When you start it, the workflow looks up Google Ads search volume, CPC and competition for every keyword, gives each one a score (volume divided by competition) and sorts them into two Google Sheets tabs: **Opportunities**, and **Rejected** with the reason.\n\nEach run adds new rows, so running the same list twice gives you the rows twice, with a new date.\n\n### Setup\n1. Install the verified community node **@apify/n8n-nodes-apify** (this workflow uses node version 2): open the nodes panel, search for Apify and click Install. On self-hosted n8n you can also use Settings > Community nodes ([guide](https://docs.n8n.io/integrations/community-nodes/installation/)).\n2. Connect your **Apify** and **Google Sheets** credentials. The free Apify plan covers 5 runs a month with up to 100 keywords each. On a paid plan, 100 keywords cost about $0.34.\n3. Make a Google Sheet with two empty tabs named `Opportunities` and `Rejected`. The column names are filled in on the first run.\n4. Open **Configure** and set your keywords, country, language, limits and the link to your sheet.\n5. Click Execute workflow and check both tabs.\n\n### Customization\nRaise `min_volume` or lower `max_competition_index` for a stricter list. Replace the manual start with a schedule to follow the same keywords every month.\n\nThe Apify Actor is built and sold by rowfeed, the author of this template.",
+        "width": 560,
+        "height": 620,
+        "color": 1
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "name": "Note bfbf",
+      "id": "c1a00c0a-1881-4427-927c-7d8b768798de",
+      "position": [
+        -660,
+        -260
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Choose keywords and limits\nEverything you need to change is in Configure.",
+        "width": 460,
+        "height": 450,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "name": "Note 2c1e",
+      "id": "112df880-78a9-4df8-8a70-de7e905fd9e0",
+      "position": [
+        -60,
+        -180
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Look up search volume\nOne request for the whole list. If Apify returns an error, the workflow stops here and nothing is saved.",
+        "width": 260,
+        "height": 450,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "name": "Note 75d1",
+      "id": "e78e1fbc-39e2-42f5-933e-2bc20d04f6fe",
+      "position": [
+        420,
+        -180
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Score and sort\nA keyword passes when its volume and competition are inside your limits. Keywords without Google data are rejected with a reason.",
+        "width": 420,
+        "height": 450,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "name": "Note 34bf",
+      "id": "a385bce0-946f-4cb5-bbfb-68940e187166",
+      "position": [
+        700,
+        -180
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Save to Google Sheets\nNew rows are added below the old ones.",
+        "width": 280,
+        "height": 450,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "name": "Note 4b4e",
+      "id": "237f4cd2-97ec-4759-9c02-fcccd4079d7a",
+      "position": [
+        1140,
+        -180
+      ]
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "name": "Start",
+      "id": "b7286e64-3ce7-4fa5-8e10-52ec4ae05035",
+      "position": [
+        0,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1cf6e9a1-e574-4b0d-bb33-54fe413956de",
+              "name": "keywords",
+              "value": "[\"web scraping api\", \"price tracking tool\", \"keyword research tool\", \"lead generation software\"]",
+              "type": "array"
+            },
+            {
+              "id": "c7f57a2c-4941-4535-9037-17a6b2c29568",
+              "name": "location",
+              "value": "United States",
+              "type": "string"
+            },
+            {
+              "id": "10876774-6bf4-4aa5-b286-9916e24cdf3d",
+              "name": "language",
+              "value": "English",
+              "type": "string"
+            },
+            {
+              "id": "90e3faa6-6204-4f00-97d7-92417bd950d9",
+              "name": "min_volume",
+              "value": 1000,
+              "type": "number"
+            },
+            {
+              "id": "bd27df30-a624-4a99-923d-a7c77e0bea73",
+              "name": "max_competition_index",
+              "value": 50,
+              "type": "number"
+            },
+            {
+              "id": "bf3c5ef2-7d6c-4dda-bb7f-2df89dad7a1c",
+              "name": "sheet_url",
+              "value": "https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID/edit",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "name": "Configure",
+      "id": "e61a860e-d022-4f1d-b48c-e642d7fa633d",
+      "position": [
+        220,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "Run actor and get dataset",
+        "actorId": {
+          "__rl": true,
+          "value": "https://console.apify.com/actors/y5p1Q7f4eKUAGCHph",
+          "mode": "url"
+        },
+        "customBody": "={{ JSON.stringify({ mode: 'volume', keywords: $json.keywords, location: $json.location, language: $json.language }) }}",
+        "authentication": "apifyOAuth2Api"
+      },
+      "type": "@apify/n8n-nodes-apify.apify",
+      "typeVersion": 2,
+      "name": "Get search volume and CPC",
+      "id": "9b9f075e-8498-418f-af69-0bc5931ff9dc",
+      "position": [
+        500,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const rows = $input.all().map(i => i.json);\nconst errors = rows.filter(r => r.error);\n// Stop with the Actor's own message when nothing came back, for example when the free plan is used up.\nif (errors.length && errors.length === rows.length) throw new Error(errors[0].errorMessage || errors[0].error);\nconst cfg = $('Configure').first().json;\nreturn rows.map(k => {\n  const vol = Number(k.search_volume) || 0;\n  const ci = k.competition_index == null ? 100 : Number(k.competition_index);\n  let reason = '';\n  if (k.error) reason = k.errorMessage || k.error;\n  else if (k.search_volume == null) reason = 'no Google data';\n  else if (vol < cfg.min_volume) reason = 'volume below ' + cfg.min_volume;\n  else if (ci > cfg.max_competition_index) reason = 'competition above ' + cfg.max_competition_index;\n  return { json: {\n    keyword: k.keyword, search_volume: k.search_volume ?? null, cpc_usd: k.cpc_usd ?? null, competition: k.competition ?? null,\n    competition_index: k.competition_index ?? null, trend_3m_pct: k.trend_3m_pct ?? null,\n    opportunity_score: Math.round(vol / (1 + ci)),\n    is_opportunity: reason === '', reason, location: k.location ?? cfg.location, checked_at: k.checked_at ?? null } };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "name": "Score keyword opportunities",
+      "id": "5f5f32a2-dbed-4329-b90f-db1d6b3ece8f",
+      "position": [
+        760,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "0ce2124f-6bf3-45ae-ba08-1420edb1e80f",
+              "leftValue": "={{ $json.is_opportunity }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "name": "Is it an opportunity?",
+      "id": "43e63de8-12a7-4c61-a4fc-e251d8d195f2",
+      "position": [
+        960,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $('Configure').first().json.sheet_url }}",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Opportunities",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "name": "Save opportunities",
+      "id": "78d193d2-dda5-4561-a69f-e3e28d31edc0",
+      "position": [
+        1220,
+        -50
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $('Configure').first().json.sheet_url }}",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Rejected",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "name": "Save rejected keywords",
+      "id": "b9116244-fa0e-41dc-8087-1b6b9f8c5823",
+      "position": [
+        1220,
+        110
+      ]
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Configure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Configure": {
+      "main": [
+        [
+          {
+            "node": "Get search volume and CPC",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get search volume and CPC": {
+      "main": [
+        [
+          {
+            "node": "Score keyword opportunities",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Score keyword opportunities": {
+      "main": [
+        [
+          {
+            "node": "Is it an opportunity?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is it an opportunity?": {
+      "main": [
+        [
+          {
+            "node": "Save opportunities",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Save rejected keywords",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
