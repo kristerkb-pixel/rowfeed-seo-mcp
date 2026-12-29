@@ -113,7 +113,7 @@ Licensed data (DataForSEO's Google SERP, Amazon, Google Ads and ranking data) pl
 | [Competitor Ads Finder](https://apify.com/rowfeed/competitor-ads-finder) | A competitor's ads from the Google, LinkedIn and Microsoft (Bing) ad libraries in one table | $1.49 / 1,000 ads |
 | [Website Spam Checker: Guest Post Site Vetting in Bulk](https://apify.com/rowfeed/guest-post-site-checker) | Vet guest post and link sites in bulk: PASS/REVIEW/FAIL with traffic, authority, spam score and home-page red flags | $0.02/site + $0.65/batch |
 | [Google Penalty Checker: Core Update Impact by Domain](https://apify.com/rowfeed/google-update-impact-checker) | Check if Google core/spam updates hit any website: verdict, biggest hit, traffic before/after each confirmed update | $0.03/domain + $1.30/batch |
-| [Accessibility Checker: WCAG 2.2, EAA & ADA Audit in Bulk](https://apify.com/rowfeed/accessibility-checker) | Audit web pages for WCAG 2.2 / EAA / ADA accessibility in real Chrome with axe-core: violations, failing HTML, fixes, score | $0.02 per page + $0.04 per run |
+| [Accessibility Checker: WCAG 2.2, EAA & ADA Audit in Bulk](https://apify.com/rowfeed/accessibility-checker) | Audit web pages for WCAG 2.2 / EAA / ADA accessibility in real Chrome with axe-core: violations, failing HTML, fixes, score | $0.02 per page + $0.02 per run and GB of memory (2 GB by default) |
 | [AliExpress Product Search](https://apify.com/rowfeed/aliexpress-search-listings-scraper) | AliExpress search results for any keyword: title, price, discount, orders sold, rating, shipping and Choice badges | $1 per 1,000 listings |
 | [Apple Podcasts API](https://apify.com/rowfeed/apple-podcasts-scraper) | Podcast search, show details, episode lists and star-rating reviews from Apple Podcasts | $2 per 1,000 shows, $0.50 per 1,000 episodes or reviews |
 | [Companies House Search API](https://apify.com/rowfeed/companies-house-scraper) | UK company data from the official register: status, SIC codes, registered address, accounts dates, filing history and charges | $3 per 1,000 companies, + $1 per 1,000 with filing history or charges |
@@ -144,7 +144,7 @@ Licensed data (DataForSEO's Google SERP, Amazon, Google Ads and ranking data) pl
 | [UFC Fight Results](https://apify.com/rowfeed/ufc-fight-results-scraper) | UFC cards and results: fighters, records, how and when the fight ended, and Kalshi odds | $2 per 1,000 fights |
 | [Wayback Machine API](https://apify.com/rowfeed/wayback-internet-archive-scraper) | Saved versions of any page in the Internet Archive, a check whether a page is saved, and search in archive.org's catalog | $0.50 per 1,000 rows |
 
-Technical failures are never charged. A lookup that works but finds nothing can cost a small fee on some tools; each tool's page says which. Starting a run costs $0.0005 to $0.01 on most tools, $0.02 for Shopify Store List and $0.04 for the Accessibility Checker.
+Technical failures are never charged. A lookup that works but finds nothing can cost a small fee on some tools; each tool's page says which. Starting a run costs $0.0005 to $0.01 on most tools, $0.02 for Shopify Store List and $0.02 per GB of memory for the Accessibility Checker (2 GB by default).
 
 ## Connect (remote MCP, streamable HTTP)
 
@@ -207,6 +207,7 @@ Ready-made workflows that run a Rowfeed Actor and let an AI model work on the re
 
 Import the file in n8n, connect Apify and Google Sheets, and change the values in the Configure node.
 
+- [Link outreach drafts](https://github.com/kristerkb-pixel/rowfeed-seo-mcp/blob/main/templates/n8n/outreach-from-competitor-backlinks.json): sites that link to your competitors but not to you, with contacts and an AI-written Gmail draft for each good site. Also needs OpenAI and Gmail
 - [Low-competition keywords](https://github.com/kristerkb-pixel/rowfeed-seo-mcp/blob/main/templates/n8n/keyword-opportunities.json): search volume for your list, sorted into opportunities and rejected keywords
 - [Link prospects](https://github.com/kristerkb-pixel/rowfeed-seo-mcp/blob/main/templates/n8n/link-prospect-qualifier.json): authority and spam score for each site, sorted into tiers
 - [Weekly new backlinks](https://github.com/kristerkb-pixel/rowfeed-seo-mcp/blob/main/templates/n8n/weekly-new-backlinks.json): new dofollow links to a site every Monday
