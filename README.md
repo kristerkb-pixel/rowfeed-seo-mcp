@@ -207,7 +207,7 @@ Ready-made workflows that run a Rowfeed Actor and let an AI model work on the re
 
 Import the file in n8n, connect Apify and Google Sheets, and change the values in the Configure node.
 
-- [Link outreach drafts](https://github.com/kristerkb-pixel/rowfeed-seo-mcp/blob/main/templates/n8n/outreach-from-competitor-backlinks.json): sites that link to your competitors but not to you, with contacts and an AI-written Gmail draft for each good site. Also needs OpenAI and Gmail
+- [Link outreach drafts, on n8n.io](https://n8n.io/workflows/26897-create-link-outreach-gmail-drafts-with-apify-openai-and-google-sheets/): sites that link to your competitors but not to you, with contacts and an AI-written Gmail draft for each good site. Also needs OpenAI and Gmail
 - [Low-competition keywords](https://github.com/kristerkb-pixel/rowfeed-seo-mcp/blob/main/templates/n8n/keyword-opportunities.json): search volume for your list, sorted into opportunities and rejected keywords
 - [Link prospects](https://github.com/kristerkb-pixel/rowfeed-seo-mcp/blob/main/templates/n8n/link-prospect-qualifier.json): authority and spam score for each site, sorted into tiers
 - [Weekly new backlinks](https://github.com/kristerkb-pixel/rowfeed-seo-mcp/blob/main/templates/n8n/weekly-new-backlinks.json): new dofollow links to a site every Monday
